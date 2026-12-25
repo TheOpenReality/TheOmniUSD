@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TheOmniUSD · A Comprehensive Dataset of Sim-Ready 3D Assets</title>
+<meta name="description" content="The Open Reality Research presents articulated OpenUSD assets for robot learning, animation and industrial design.">
+<meta name="citation_title" content="TheOmniUSD: A Comprehensive Dataset of Sim-Ready 3D Assets">
+<meta name="citation_author" content="The Open Reality Research">
+<meta name="citation_publication_date" content="2026/12">
+<meta name="citation_pdf_url" content="assets/TheOmniUSD.pdf">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="paper.css">
+<script defer src="paper.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.8" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+    <symbol id="pdf" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></symbol>
+  </defs>
+</svg>
+<header id="top">
+<div class="topbar">
+  <a class="brand" href="https://omniusd.theopenreality.com/" aria-label="The Open Reality Research · Asset Library"><span><img alt="" src="assets/logo.webp"></span>The Open Reality Research</a>
+  <nav aria-label="Resources">
+    <a href="#bibtex">BibTeX</a>
+    <a href="#videos">Demos <sup>26</sup></a>
+    <a href="https://omniusd.theopenreality.com/" target="_blank" rel="noopener">Asset Library <svg><use href="#arrow"/></svg></a>
+  </nav>
+</div>
+<div id="teaser">
+    <div class="gallery-intro">
+      <h1>The<span>Omni</span>USD</h1>
+      <p>A Comprehensive Dataset of Sim-Ready 3D Assets</p>
+      <a href="assets/TheOmniUSD.pdf" target="_blank" rel="noopener" class="paper"><svg><use href="#pdf"/></svg>Technical Report<svg><use href="#arrow"/></svg></a>
+    </div>
+    <div class="fold" id="piano" role="group" aria-label="One piano, three applications">
+      <button class="plate" data-open="g1" data-side="left" aria-label="Watch Unitree G1 at the piano" aria-haspopup="dialog">
+        <video muted loop playsinline preload="none" aria-hidden="true" poster="assets/demos/g1-hero.webp" src="assets/demos/g1-hero.mp4"></video>
+        <span class="label"><span>Robot simulation</span><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span></span>
+      </button>
+      <button class="plate chosen" data-open="motion00" data-side="middle" aria-label="Watch Animated pianist and Blender rig" aria-haspopup="dialog">
+        <video muted loop playsinline preload="none" aria-hidden="true" poster="assets/demos/motion00-hero.webp" src="assets/demos/motion00-hero.mp4"></video>
+        <span class="label"><span>Character animation</span><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span></span>
+      </button>
+      <button class="plate" data-open="cad01" data-side="right" aria-label="Watch Grand piano assembly and exploded view" aria-haspopup="dialog">
+        <video muted loop playsinline preload="none" aria-hidden="true" poster="assets/demos/cad01-hero.webp" src="assets/demos/cad01-hero.mp4"></video>
+        <span class="label"><span>Industrial design</span><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span></span>
+      </button>
+    </div>
+    <div class="under">
+      <button class="icon" id="play-all" aria-label="Pause previews"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+      <div class="piano" aria-hidden="true"></div>
+      <a class="all" href="#videos">All demos <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <p class="legend">One piano, three applications.<span class="sr-only"> The same 88 keys respond to a robot’s touch, follow a character’s fingers, and separate from the frame to reveal their pivots.</span></p>
+</div>
+</header>
+<main>
+<section class="prose" id="abstract">
+<h2>Abstract</h2>
+<p><strong>TheOmniUSD</strong> is a library of editable 3D assets for physics simulation. Our modeling plan covers <strong>100,000 structural variants</strong> across <strong>15,072 object types</strong> and <strong>10 categories</strong>. Each OpenUSD model describes how its parts fit together, which parts can move, and how far they can travel.</p>
+<p>We build geometry, materials, collision shapes, and joints from a written specification and test the intended interactions in simulation. We use these assets to collect robot demonstrations, animate individual parts in response to player input, and inspect assemblies for industrial design.</p>
+</section>
+<figure class="panorama"><button data-enlarge="collection" aria-label="View 45 assets at full resolution"><img loading="lazy" src="assets/collection.webp" alt="A selection of 45 models at different scales, from a miniature clock to a motor home"></button><figcaption>45 assets from the collection, shown at different scales.</figcaption></figure>
+<section id="videos">
+<h2>Application videos</h2>
+<div class="movie-tabs" role="group" aria-label="Application videos">
+<button aria-pressed="true">Robotics</button><button aria-pressed="false">Games &amp; animation</button><button aria-pressed="false">Industrial design</button>
+</div>
+<div id="films"></div>
+<p class="film-intro" id="overview-note"></p>
+</section>
+<section id="articulation">
+<h2>Articulated assets</h2>
+<p class="prose">A pair of headphones folds flat. A record player opens, then its tonearm swings over the platter. We rendered the moving parts in Blender using the joint axes, pivots, and limits from each USD file.</p>
+<div class="two clips">
+<figure><video data-loop playsinline muted loop controls preload="none" aria-label="Headband extension and ear cup swivel" poster="materials/media/headphones.webp" src="materials/media/headphones.mp4"></video><figcaption><strong>Headphones.</strong> The sliders extend 20 mm and the ear cups swivel 90°.</figcaption></figure>
+<figure><video data-loop playsinline muted loop controls preload="none" aria-label="The two latches release and the lid opens" poster="materials/media/record-player.webp" src="materials/media/record-player.mp4"></video><figcaption><strong>Record player.</strong> The lid opens 100° and the raised tonearm turns 36°.</figcaption></figure>
+</div>
+<div class="three details">
+<figure><button data-enlarge="paper/joint-3"><img loading="lazy" src="assets/paper/joint-3.webp" alt="Headband slider and swivel joint"></button><figcaption>Slider and swivel joint</figcaption></figure>
+<figure><button data-enlarge="paper/joint-6"><img loading="lazy" src="assets/paper/joint-6.webp" alt="Tonearm and stylus"></button><figcaption>Tonearm and stylus</figcaption></figure>
+<figure><button data-enlarge="joint-9"><img loading="lazy" src="assets/joint-9.webp" alt="Mixer pan knobs and mute buttons"></button><figcaption>Pan and mute controls</figcaption></figure>
+</div>
+</section>
+<section id="learning">
+<h2>Learning from simulation</h2>
+<div class="pair">
+<figure><video controls playsinline muted loop data-loop preload="none" poster="materials/media/paired-pickup.webp" src="materials/media/paired-pickup.mp4" aria-label="Matched training demonstrations, clock above and ferry below"></video><figcaption>Head camera (left) and wrist camera (right).</figcaption></figure>
+<div><h3>One layout, two instructions</h3><p>We reset the same ten objects between demonstrations. In the top row the left arm picks up the red chess clock. In the bottom row the right arm reaches for the blue and white ferry.</p><p>We collected 5,340 demonstrations across 2,670 layouts with 68 target assets. These two examples were part of the training set.</p><p class="jump"><a href="assets/videos/clock.mp4">Chess clock ↗</a><a href="assets/videos/ferry.mp4">Toy ferry ↗</a></p></div>
+</div>
+<div class="prose">
+<h3>Pickup success</h3>
+<p>With 5,340 TheOmniUSD demonstrations in the training mix, π<sub>0.5</sub> completed 47 more pickups in 450 local RoboDojo trials. In a separate experiment, ACT pretraining added 21 successful grasps in 240 trials on unseen YCB objects.</p>
+<table>
+<thead><tr><th>Evaluation</th><th>Control</th><th>With TheOmniUSD</th></tr></thead>
+<tbody><tr><th>π<sub>0.5</sub> · RoboDojo General Pickup</th><td>8.22% <span>37/450</span></td><td>18.67% <span>84/450</span></td></tr>
+<tr><th>ACT · Unseen YCB objects</th><td>0.83% <span>2/240</span></td><td>9.58% <span>23/240</span></td></tr>
+<tr><th>ACT · Familiar objects in new poses</th><td>12.90% <span>12/93</span></td><td>22.58% <span>21/93</span></td></tr></tbody></table>
+<p class="note">Each row combines three training seeds. The π<sub>0.5</sub> control trained on RoboDojo alone. The ACT control repeated the YCB data during pretraining. <a href="assets/TheOmniUSD.pdf#page=7">Training and evaluation details ↗</a></p>
+<p>For bowl stacking, InternW0-Δ Base reduced its offline joint-action error by 16.7% on eight held-out layouts in our simulator. We used TheOmniUSD demonstrations for the first 180 of 720 steps and ran one training seed.</p>
+</div>
+<div class="pair reverse">
+<figure><video aria-label="Open-RUA microwave task with rehearsal" controls playsinline muted preload="none" poster="assets/videos/microwave.webp" src="assets/videos/microwave.mp4"></video><figcaption>Open-RUA · Microwave M2, placement 2</figcaption></figure>
+<div><h3>Rehearsing on a different appliance</h3><p>We recorded three rehearsals on one microwave. JustRUA and Open-RUA then used these records to operate three other models with fixed policy weights.</p><p>Each agent completed 6 of 9 trials with rehearsal, up from 3 of 9. The task required pressing Start with the sweet potato stable within 30 mm of the turntable center.</p><a href="assets/TheOmniUSD.pdf#page=8">View the full comparison ↗</a></div>
+</div>
+</section>
+<section class="scenes">
+<h2>Scene composition</h2>
+<div role="group" aria-label="Scene type" class="scene-tabs"><button aria-pressed="true">Rooms</button><button aria-pressed="false">Tabletops</button><button aria-pressed="false">Robots</button><button aria-pressed="false">Design</button></div>
+<div id="gallery" class="three" aria-live="polite"></div>
+</section>
+<section class="prose" id="bibtex">
+<h2>BibTeX</h2>
+<div class="bibbox"><button id="copy">Copy</button><pre>@techreport{theomniusd2026,
+  title = {{TheOmniUSD}: A Comprehensive Dataset of Sim-Ready 3D Assets},
+  author = {{The Open Reality Research}},
+  institution = {The Open Reality Research},
+  year = {2026},
+  month = dec
+}</pre></div>
+</section>
+</main>
+<footer>Build once. Inspect carefully. Deliver with evidence.<a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Expanded image"><button aria-label="Close image">×</button><img alt=""></dialog>
+<dialog id="watch" aria-labelledby="watch-title">
+<div class="film-nav"><h3 id="watch-title"></h3><button id="exit-film" aria-label="Close video">×</button></div>
+<video controls playsinline muted preload="none"></video>
+<div class="film-bar"><button id="prev-film" aria-label="Previous video">←</button><div id="markers"></div><button id="next-film" aria-label="Next video">→</button></div>
+</dialog>
+</body>
+</html>
