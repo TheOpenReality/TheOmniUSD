@@ -11,7 +11,8 @@
 <meta name="citation_pdf_url" content="assets/TheOmniUSD.pdf">
 <link rel="icon" href="assets/logo.webp">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="paper.css">
+<link rel="preload" href="assets/fonts/inter-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="paper.css?v=20261225-3">
 <script defer src="paper.js"></script>
 </head>
 <body>
@@ -36,7 +37,7 @@
     <div class="gallery-intro">
       <h1>The<span>Omni</span>USD</h1>
       <p>A Comprehensive Dataset of Sim-Ready 3D Assets</p>
-      <a href="assets/TheOmniUSD.pdf" target="_blank" rel="noopener" class="paper"><svg><use href="#pdf"/></svg>Technical Report<svg><use href="#arrow"/></svg></a>
+      <a href="assets/TheOmniUSD.pdf?v=20261225-3" target="_blank" rel="noopener" class="paper"><svg><use href="#pdf"/></svg>Technical Report<svg><use href="#arrow"/></svg></a>
     </div>
     <div class="fold" id="piano" role="group" aria-label="One piano, three applications">
       <button class="plate" data-open="g1" data-side="left" aria-label="Watch Unitree G1 at the piano" aria-haspopup="dialog">
@@ -92,22 +93,68 @@
 <h2>Learning from simulation</h2>
 <div class="pair">
 <figure><video controls playsinline muted loop data-loop preload="none" poster="materials/media/paired-pickup.webp" src="materials/media/paired-pickup.mp4" aria-label="Matched training demonstrations, clock above and ferry below"></video><figcaption>Head camera (left) and wrist camera (right).</figcaption></figure>
-<div><h3>One layout, two instructions</h3><p>We reset the same ten objects between demonstrations. In the top row the left arm picks up the red chess clock. In the bottom row the right arm reaches for the blue and white ferry.</p><p>We collected 5,340 demonstrations across 2,670 layouts with 68 target assets. These two examples were part of the training set.</p><p class="jump"><a href="assets/videos/clock.mp4">Chess clock ↗</a><a href="assets/videos/ferry.mp4">Toy ferry ↗</a></p></div>
+<div><h3>One layout, two instructions</h3><p>We reset the same ten objects between demonstrations. In the top row the left arm picks up the red chess clock. In the bottom row the right arm reaches for the blue and white ferry.</p><p>We collected 5,340 demonstrations across 2,670 layouts with 68 target assets. These two examples were part of the training set.</p><p class="jump"><a href="assets/videos/clock.mp4">Chess clock <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="assets/videos/ferry.mp4">Toy ferry <svg aria-hidden="true"><use href="#arrow"/></svg></a></p></div>
+</div>
+<div id="policy-results">
+<div class="prose">
+<h3>Closed-loop task success</h3>
+<p>Training with TheOmniUSD demonstrations improved pickup success for both π<sub>0.5</sub> and ACT across all three training seeds. In a separate experiment with one training seed, we trained the world action model InternW0-Δ to stack three bowls with the ARX X5.</p>
+</div>
+<div class="policy-charts" aria-label="Figure 7. Local task success rates" role="group">
+<figure class="policy-plot" style="--scale:25;--reference:12">
+<h4>π<sub>0.5</sub> · Named pickup</h4>
+<a class="reference" href="https://robodojo-benchmark.com/leaderboard/rollouts/Pi_05?bench=sim&amp;task=general_pickup" target="_blank" rel="noopener">Official RoboDojo SR (12%)</a>
+<div class="plot">
+<div class="ticks" aria-hidden="true"><span>25%</span><span>20%</span><span>15%</span><span>10%</span><span>5%</span><span>0%</span></div>
+<div class="bars">
+<div class="bar control" style="--rate:8.22"><b>8.22%</b><span>Control</span></div>
+<div class="bar" style="--rate:16"><b>16.00%</b><span>1,400</span></div>
+<div class="bar" style="--rate:18.67"><b>18.67%</b><span>5,340</span></div>
+</div>
+</div>
+<figcaption>TheOmniUSD demonstrations</figcaption>
+</figure>
+<figure class="policy-plot act-plot" style="--scale:25">
+<h4>ACT · Single-object pickup</h4>
+<div class="act-key"><span>YCB first</span><span>TheOmniUSD first</span></div>
+<div class="plot">
+<div class="ticks" aria-hidden="true"><span>25%</span><span>20%</span><span>15%</span><span>10%</span><span>5%</span><span>0%</span></div>
+<div class="bars">
+<div class="bar-pair"><span>Unseen objects</span>
+<div class="bar control" style="--rate:0.83"><b><span class="sr-only">YCB first </span>0.83%</b></div>
+<div class="bar" style="--rate:9.58"><b><span class="sr-only">TheOmniUSD first </span>9.58%</b></div>
+</div>
+<div class="bar-pair"><span>New poses</span>
+<div class="bar control" style="--rate:12.9"><b><span class="sr-only">YCB first </span>12.90%</b></div>
+<div class="bar" style="--rate:22.58"><b><span class="sr-only">TheOmniUSD first </span>22.58%</b></div>
+</div>
+</div>
+</div>
+<figcaption>YCB test split</figcaption>
+</figure>
+<figure class="policy-plot" style="--scale:50;--reference:17.33">
+<h4>InternW0-Δ · Bowl stacking</h4>
+<a class="reference" href="https://robodojo-benchmark.com/leaderboard/rollouts/InternW0_delta?bench=sim&amp;task=stack_bowls_random" target="_blank" rel="noopener">Official RoboDojo SR (17.33%)</a>
+<div class="plot">
+<div class="ticks" aria-hidden="true"><span>50%</span><span>40%</span><span>30%</span><span>20%</span><span>10%</span><span>0%</span></div>
+<div class="bars">
+<div class="bar control" style="--rate:0"><b>0%</b><span>Control</span></div>
+<div class="bar" style="--rate:44"><b>44%</b><span>10%</span></div>
+<div class="bar" style="--rate:48"><b>48%</b><span>25%</span></div>
+</div>
+</div>
+<figcaption>Share of TheOmniUSD training windows</figcaption>
+</figure>
 </div>
 <div class="prose">
-<h3>Pickup success</h3>
-<p>With 5,340 TheOmniUSD demonstrations in the training mix, π<sub>0.5</sub> completed 47 more pickups in 450 local RoboDojo trials. In a separate experiment, ACT pretraining added 21 successful grasps in 240 trials on unseen YCB objects.</p>
-<table>
-<thead><tr><th>Evaluation</th><th>Control</th><th>With TheOmniUSD</th></tr></thead>
-<tbody><tr><th>π<sub>0.5</sub> · RoboDojo General Pickup</th><td>8.22% <span>37/450</span></td><td>18.67% <span>84/450</span></td></tr>
-<tr><th>ACT · Unseen YCB objects</th><td>0.83% <span>2/240</span></td><td>9.58% <span>23/240</span></td></tr>
-<tr><th>ACT · Familiar objects in new poses</th><td>12.90% <span>12/93</span></td><td>22.58% <span>21/93</span></td></tr></tbody></table>
-<p class="note">Each row combines three training seeds. The π<sub>0.5</sub> control trained on RoboDojo alone. The ACT control repeated the YCB data during pretraining. <a href="assets/TheOmniUSD.pdf#page=7">Training and evaluation details ↗</a></p>
-<p>For bowl stacking, InternW0-Δ Base reduced its offline joint-action error by 16.7% on eight held-out layouts in our simulator. We used TheOmniUSD demonstrations for the first 180 of 720 steps and ran one training seed.</p>
+<p class="note"><strong>Figure 7.</strong> Bars show local success rates (SR). Gray indicates the control and blue indicates training with TheOmniUSD demonstrations. Orange dashed lines show the official RoboDojo success rates for the corresponding tasks.</p>
+<p>For InternW0-Δ, we replaced 25% of the training windows with TheOmniUSD pickup and stacking demonstrations. On 25 matched layouts, the mixed policy succeeded in <strong>48%</strong> of trials, the released checkpoint in 32% and the RoboDojo-only control in 0%. On 10 new layouts, the same mixed policy and released checkpoint each scored 30%, while the control remained at 0%.</p>
+<p class="jump"><a href="assets/TheOmniUSD.pdf?v=20261225-3#page=7">Training and evaluation details <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
+</div>
 </div>
 <div class="pair reverse">
 <figure><video aria-label="Open-RUA microwave task with rehearsal" controls playsinline muted preload="none" poster="assets/videos/microwave.webp" src="assets/videos/microwave.mp4"></video><figcaption>Open-RUA · Microwave M2, placement 2</figcaption></figure>
-<div><h3>Rehearsing on a different appliance</h3><p>We recorded three rehearsals on one microwave. JustRUA and Open-RUA then used these records to operate three other models with fixed policy weights.</p><p>Each agent completed 6 of 9 trials with rehearsal, up from 3 of 9. The task required pressing Start with the sweet potato stable within 30 mm of the turntable center.</p><a href="assets/TheOmniUSD.pdf#page=8">View the full comparison ↗</a></div>
+<div><h3>Rehearsing on a different appliance</h3><p>We recorded three rehearsals on one microwave. JustRUA and Open-RUA then used these records to operate three other models with fixed policy weights.</p><p>Each agent completed 6 of 9 trials with rehearsal, up from 3 of 9. The task required pressing Start with the sweet potato stable within 30 mm of the turntable center.</p><a href="assets/TheOmniUSD.pdf?v=20261225-3#page=8">View the full comparison <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div>
 </section>
 <section class="scenes">

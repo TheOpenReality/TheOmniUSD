@@ -1,4 +1,5 @@
 @font-face{font-family:Inter;src:url(assets/fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-greek.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0370-03FF}
 @font-face{font-family:Plex;src:url(assets/fonts/plex.woff2) format('woff2');font-display:swap}
 :root{--text:#32373e;--body:#414850;--blue:#1766aa;--gray:#626c77}
 *{box-sizing:border-box}
@@ -37,16 +38,47 @@ video{border-radius:5px;background:#16232e}
 .reverse a{display:inline-block;margin-top:12px}
 .jump{justify-content:start;gap:22px}
 .jump,.reverse a{font-size:15px}
-table{border-collapse:collapse;width:100%;margin:24px auto 10px;text-align:right;font-size:16px;font-variant-numeric:tabular-nums;line-height:1.4}
-td,th{padding:10px 7px;border-bottom:1px solid #dce0e4}
-th:first-child{text-align:left}
-th{font-weight:530}
-thead th{border-block:1.6px solid #495056}
-tbody tr:last-child>*{border-color:#495056}
-td:last-child{font-weight:650;color:#0a608e}
-td span{color:var(--gray);font-size:13px;font-weight:400;display:inline-block;min-width:58px}
+#learning a svg{width:.95em;height:.95em;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:-.12em}
+/* Figure 7. Rates and scales are percentages. */
+#policy-results{scroll-margin-top:28px;--mix:#0a61a9;--control:#8594a3;--official:#b94609}
+.policy-charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:34px 0 22px;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+.policy-plot{--axis:37px;--plot-height:208px}
+.policy-plot h4{font-size:17px;line-height:1.35;font-weight:630;letter-spacing:-.028em;margin:0 0 10px}
+.reference,.act-key,.act-key span{display:flex;align-items:center;justify-content:center;gap:7px}
+.reference{font-weight:600;color:var(--official)}
+.reference:before{content:"";width:29px;border-top:2px dashed}
+.act-key{gap:15px;color:var(--body)}
+.act-key span:before{content:"";width:10px;height:10px;background:var(--mix)}
+.act-key span:first-child:before{background:var(--control)}
+.plot{position:relative;margin:30px 0 0 var(--axis);height:var(--plot-height);font-size:13px}
+.ticks{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;color:var(--gray)}
+.ticks span{height:0;line-height:0;text-align:right;position:relative;right:calc(100% + 7px)}
+.ticks span:after{content:"";position:absolute;top:0;left:calc(100% + 7px);width:100%;border-top:1px solid #dce2e8}
+.ticks span:last-child:after{border-color:#aebac4}
+.bars,.bar-pair{display:flex;justify-content:space-around;align-items:flex-end;height:100%}
+.bar-pair{position:relative;width:47%}
+.bar{position:relative;width:20%;height:calc(100% * var(--rate) / var(--scale));min-height:2px;background:var(--mix)}
+.bar-pair .bar{width:32%}
+.bar.control{background:var(--control)}
+.bar b,.bar>span,.bar-pair>span{position:absolute;white-space:nowrap;left:50%;transform:translateX(-50%)}
+.bar b{bottom:calc(100% + 3px);line-height:1.25;font-weight:660;color:var(--mix);background:white;padding:0 2px;font-size:14px}
+.control b{color:#4b5e70}
+.bar>span,.bar-pair>span{top:calc(100% + 8px)}
+.reference+.plot:after{content:"";position:absolute;pointer-events:none;inset-inline:0;bottom:calc(100% * var(--reference) / var(--scale));transform:translateY(50%);border-top:2px dashed var(--official);box-shadow:0 0 0 1px #fffe;background-color:white}
+.policy-plot figcaption{color:var(--gray);font-size:13px;margin:34px 0 0 var(--axis)}
 .note{color:var(--gray);font-size:14px}
 .note+p{margin-top:20px}
+@media (min-width:901px) and (max-width:1099px){
+.policy-charts{gap:17px;font-size:13px}.policy-plot{--axis:32px}
+.policy-plot h4{font-size:16px}.plot,.policy-plot figcaption{font-size:12px}.bar b{font-size:13px}
+}
+@media (max-width:900px){
+.policy-charts{grid-template-columns:100%;max-width:440px;margin:28px auto;gap:32px}
+.policy-plot{--plot-height:183px}
+}
+@media (max-width:370px){
+.policy-plot{--axis:32px}.policy-charts,.bar b{font-size:13px}.plot,.policy-plot figcaption{font-size:12px}
+}
 sub{font-size:.7em;line-height:0}
 .scene-tabs{margin:0 0 24px;gap:21px}
 .scene-tabs button{border-bottom:2px solid transparent;color:var(--gray);font-size:16px;padding:2px 0}
@@ -65,7 +97,6 @@ dialog button{position:fixed;right:16px;top:12px;border-radius:100%;background:#
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:900px){
 .pair{gap:25px;grid-template-columns:1fr 1fr;font-size:16px}
-td span{display:block}
 }
 @media(max-width:700px){
 main,footer{width:91%}
@@ -79,7 +110,6 @@ section{margin-top:44px}h2{font-size:28px;margin-bottom:15px}h3{font-size:22px}
 .details figure:last-child,#gallery figure:last-child:nth-child(odd){grid-column:1/-1}
 .details figcaption,#gallery figcaption{font-size:13px;margin-top:5px}
 .panorama{margin-top:26px}
-table{font-size:14px}thead{font-size:13px}th,td{padding:8px 5px}
 .scene-tabs{gap:14px}.scene-tabs button{font-size:14px}
 .bibbox{padding:15px}pre{font-size:12px}#copy{position:static;display:block;margin:0 0 6px auto}
 footer a{display:block;margin:8px 0}
