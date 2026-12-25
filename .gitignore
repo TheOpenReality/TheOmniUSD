@@ -1,0 +1,11 @@
+.DS_Store
+node_modules
+*.log
+dist
+.output
+.nuxt
+.env
+.idea/
+.vscode/
+.agents
+skills-lock.json

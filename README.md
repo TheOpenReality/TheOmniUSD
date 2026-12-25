@@ -1,12 +1,56 @@
-# TheOmniUSD
+<h1 align="center">TheOmniUSD</h1>
 
-**A Comprehensive Dataset of Sim-Ready 3D Assets**  
-The Open Reality Research
+<p align="center">
+  <strong>A Comprehensive Dataset of Sim-Ready 3D Assets</strong><br>
+  <a href="https://github.com/TheOpenReality">The Open Reality Research</a>
+</p>
 
-[Project page](https://theopenreality.github.io/TheOmniUSD/) · [Technical report](assets/TheOmniUSD.pdf) · [Asset library](https://omniusd.theopenreality.com/)
+<p align="center">
+  <a href="https://theopenreality.github.io/TheOmniUSD/">Project page</a> ·
+  <a href="https://omniusd.theopenreality.com/">Asset library</a> ·
+  <a href="https://theopenreality.github.io/TheOmniUSD/#videos">Demos</a> ·
+  <a href="public/report/TheOmniUSD.pdf">Technical report</a> ·
+  <a href="https://theopenreality.github.io/TheOmniUSD/assets/TheOmniUSD.pdf">High-resolution PDF</a> ·
+  <a href="#citation">BibTeX</a>
+</p>
 
-TheOmniUSD models how the parts of an object fit together, which parts move, and how far they travel. Explore robot interactions, animation, and industrial design in the project gallery.
+<p align="center">
+  <a href="https://theopenreality.github.io/TheOmniUSD/assets/demos/g1.mp4"><img src="public/assets/demos/g1-hero.webp" width="32%" alt="Watch a simulated Unitree G1 press the piano keys"></a>
+  <a href="https://theopenreality.github.io/TheOmniUSD/assets/demos/motion00.mp4"><img src="public/assets/demos/motion00-hero.webp" width="32%" alt="Watch the piano keys follow an animated pianist’s fingers"></a>
+  <a href="https://theopenreality.github.io/TheOmniUSD/assets/demos/cad01.mp4"><img src="public/assets/demos/cad01-hero.webp" width="32%" alt="Watch the grand piano come apart and reassemble"></a>
+</p>
 
-## Local preview
+<p align="center">
+  <strong>One piano, three applications.</strong><br>
+  The same 88 keys respond to a robot’s touch, follow an animated pianist’s fingers, and separate from the frame to reveal their pivots.
+</p>
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open [the local page](http://127.0.0.1:8000/). The site uses relative paths and requires no build step.
+**TheOmniUSD** is a library of editable OpenUSD models for physics simulation. Each model includes geometry, materials, collision shapes, and joints that define how its parts move. In our [headphone model](https://theopenreality.github.io/TheOmniUSD/#articulation), the headband sliders extend 20 mm and the ear cups swivel 90°.
+
+Our modeling plan covers **100,000 structural variants** across **15,072 object types** in **10 categories**.
+
+[![A selection of 45 assets, from a miniature clock to a motor home, shown at different scales](public/assets/collection.webp)](https://omniusd.theopenreality.com/)
+
+## Learning from simulation
+
+We collected **5,340 robot demonstrations** across 2,670 layouts with 68 target assets. In our RoboDojo evaluation, π<sub>0.5</sub> succeeded in **84 of 450** pickup trials when we added these demonstrations to training, up from **37 of 450** with RoboDojo alone.
+
+[View training examples and evaluation results](https://theopenreality.github.io/TheOmniUSD/#learning)
+
+## Citation
+
+```bibtex
+@techreport{theomniusd2026,
+  title = {{TheOmniUSD}: A Comprehensive Dataset of Sim-Ready 3D Assets},
+  author = {{The Open Reality Research}},
+  institution = {The Open Reality Research},
+  year = {2026},
+  month = dec
+}
+```
+
+## License
+
+- The original source code, including the website template, is licensed under the MIT License. [MIT license text](LICENSE)
+- The original project assets bundled in this repository, including images, demonstration videos, and the technical report, are licensed under CC BY-NC-SA 4.0. [Asset license and attribution](public/ASSET-LICENSE.md)
+- The bundled Inter and IBM Plex fonts are distributed under the SIL Open Font License 1.1. [Inter license](public/assets/fonts/inter-license.txt) · [IBM Plex license](public/assets/fonts/plex-license.txt)
