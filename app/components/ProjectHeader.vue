@@ -3,7 +3,7 @@ import { useDocumentVisibility, useIntersectionObserver, useIntervalFn, useMedia
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { saveDataEnabled } from '~/composables/media'
 import { useSitePath } from '~/composables/sitePath'
-import { libraryUrl, researchGroup, subtitle } from '#shared/project'
+import { libraryUrl, reportFiles, researchGroup, subtitle } from '#shared/project'
 import { films } from '#shared/films'
 
 const props = defineProps<{ dialogOpen: boolean }>()
@@ -233,7 +233,7 @@ function selectKey(event: PointerEvent) {
           {{ subtitle }}
         </p>
         <a
-          :href="sitePath('assets/TheOmniUSD.pdf')"
+          :href="sitePath(reportFiles.original)"
           target="_blank"
           rel="noopener"
           class="paper group text-14px text-white tracking-[-.02em] font-520 px-20px py-13px rounded-30px bg-heading inline-flex gap-9px [transition:transform_.25s,background_.25s] items-center justify-center animate-rise animate-duration-900 animate-delay-170 lt-wide:(text-13px px-16px py-10px) media-short:(text-13px px-17px py-10px) hover:(bg-accent [transform:translateY(-2px)])"

@@ -5,8 +5,8 @@ import test from 'node:test'
 import { extractText, getDocumentProxy } from 'unpdf'
 import { collection, details, galleries } from '../shared/images.ts'
 import { films } from '../shared/films.ts'
-import { abstract, citation, libraryUrl, projectUrl, publicationDate, reportPdf, reportTitle, reportUrl, researchGroup } from '../shared/project.ts'
-import { pickupResults } from '../shared/research.ts'
+import { abstract, citation, libraryUrl, projectUrl, publicationDate, reportFiles, reportPdf, reportTitle, reportUrl, researchGroup } from '../shared/project.ts'
+import { policyPlots } from '../shared/research.ts'
 
 const root = '.output/public'
 const site = new URL(projectUrl)
@@ -42,7 +42,7 @@ test('both static pages link to published files under the Pages path', () => {
   for (const { file } of pages) {
     const html = read(file)
     assert.match(html, /<h1\b/)
-    assert.ok(html.includes(`href="${base}assets/TheOmniUSD.pdf"`))
+    assert.ok(html.includes(`href="${base}${reportFiles.original}"`))
     for (const [, url] of html.matchAll(/\b(?:href|src|poster)="([^"]+)"/g))
       checkLink(url)
   }
@@ -146,9 +146,27 @@ test('agent discovery links resolve to static Markdown, the paper and all demons
   }
   for (const image of [collection, ...details, ...galleries.flatMap(group => group.images)])
     assert.ok(full.includes(`[${image.alt}](${projectUrl}assets/${image.id}.webp)`))
-  for (const { scores } of pickupResults) {
-    for (const { rate, count } of scores)
-      assert.ok(full.includes(`${rate} (${count})`))
+})
+
+test('Figure 7 publishes the same local rates and official references on the web and in Markdown', () => {
+  const html = read('index.html')
+  const charts = html.split('id="policy-results"')[1].split('class="reverse pair')[0]
+  const markdown = read('index.md')
+  assert.ok(html.includes(`href="${base}assets/fonts/inter-greek.woff2"`))
+  assert.ok(charts.includes(`href="${base}${reportFiles.original}#page=7"`))
+  assert.ok(html.includes(`href="${base}${reportFiles.original}#page=8"`))
+  assert.ok(read('report/index.html').includes(`href="${base}${reportFiles.pdf}"`))
+  for (const { task, reference, groups } of policyPlots) {
+    assert.ok(charts.includes(task) && markdown.includes(task))
+    if (reference) {
+      assert.ok(charts.includes(reference.url.replaceAll('&', '&amp;')))
+      assert.ok(markdown.includes(reference.url))
+    }
+    for (const { label, rates } of groups) {
+      assert.ok(charts.includes(label))
+      assert.ok(markdown.includes(`| ${label} | ${rates.join('% | ')}% |`))
+      for (const rate of rates) assert.ok(charts.includes(`${rate}%`))
+    }
   }
 })
 

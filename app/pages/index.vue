@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, useTemplateRef } from 'vue'
-import { NuxtLink } from '#components'
+import { NuxtLink, PolicyCharts } from '#components'
 import ApplicationVideos from '~/components/ApplicationVideos.vue'
 import FilmPlayer from '~/components/FilmPlayer.vue'
 import ProjectCitation from '~/components/ProjectCitation.vue'
@@ -11,11 +11,14 @@ import { useInlineVideos } from '~/composables/media'
 import { useAcademicSeo } from '~/composables/academicSeo'
 import { useSitePath } from '~/composables/sitePath'
 import { collection, details, type ProjectImage } from '#shared/images'
-import { bowlStacking, pickupResults, rehearsal, trainingSummary } from '#shared/research'
+import { reportFiles } from '#shared/project'
+import { bowlStacking, figureNote, rehearsal, trainingSummary } from '#shared/research'
 
 useAcademicSeo('dataset')
 
 const sitePath = useSitePath()
+const report = sitePath(reportFiles.original)
+const [stackingIntro, stackingRate, stackingComparison] = bowlStacking.split('**')
 const film = ref<string>()
 const enlarged = ref<ProjectImage>()
 const imageDialog = useTemplateRef('imageDialog')
@@ -164,63 +167,53 @@ function enlarge(image: ProjectImage) {
               <a
                 class="site-link"
                 :href="sitePath('assets/videos/clock.mp4')"
-              >Chess clock ↗</a><a
+              >Chess clock <svg
+                class="align-[-.12em] hero-icon size-1em"
+                aria-hidden="true"
+              ><use href="#arrow" /></svg></a><a
                 class="site-link"
                 :href="sitePath('assets/videos/ferry.mp4')"
-              >Toy ferry ↗</a>
+              >Toy ferry <svg
+                class="align-[-.12em] hero-icon size-1em"
+                aria-hidden="true"
+              ><use href="#arrow" /></svg></a>
             </p>
           </div>
         </div>
-        <div class="prose">
-          <h3 class="subheading">
-            Pickup success
-          </h3>
-          <p class="body-copy">
-            With 5,340 TheOmniUSD demonstrations in the training mix, π<sub class="text-[.7em] align-sub static">0.5</sub> completed 47 more pickups in
-            450 local RoboDojo trials. In a separate experiment, ACT pretraining added 21 successful grasps in 240
-            trials on unseen YCB objects.
-          </p>
-          <table class="results-table">
-            <thead class="lt-article:text-13px">
-              <tr>
-                <th>Evaluation</th>
-                <th>Control</th>
-                <th>With TheOmniUSD</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="row in pickupResults"
-                :key="row.task"
+        <div
+          id="policy-results"
+          class="scroll-mt-28px"
+        >
+          <div class="prose">
+            <h3 class="subheading">
+              Closed-loop task success
+            </h3>
+            <p class="body-copy">
+              Training with TheOmniUSD demonstrations improved pickup success for both π<sub class="text-[.7em] align-sub static">0.5</sub> and ACT across all three training seeds.
+              In a separate experiment with one training seed, we trained the world action model InternW0-Δ to stack three bowls with the ARX X5.
+            </p>
+          </div>
+          <PolicyCharts />
+          <div class="prose">
+            <p class="note text-14px text-muted">
+              <strong>Figure 7.</strong> {{ figureNote }}
+            </p>
+            <p class="body-copy mt-20px">
+              {{ stackingIntro }}<strong>{{ stackingRate }}</strong>{{ stackingComparison }}
+            </p>
+            <p class="jump text-15px mt-12px">
+              <a
+                class="group site-link inline-flex gap-6px min-h-36px items-center"
+                :href="`${report}#page=7`"
               >
-                <th scope="row">
-                  <template v-if="row.subscript">
-                    {{ row.policy }}<sub class="text-[.7em] align-sub static">{{ row.subscript }}</sub> · {{ row.task }}
-                  </template>
-                  <template v-else>
-                    {{ row.policy }} · {{ row.task }}
-                  </template>
-                </th>
-                <td
-                  v-for="score in row.scores"
-                  :key="score.count"
-                >
-                  {{ score.rate }} <span class="sample-size">{{ score.count }}</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="note text-14px text-muted">
-            Each row combines three training seeds. The π<sub class="text-[.7em] align-sub static">0.5</sub> control trained on RoboDojo alone. The ACT
-            control repeated the YCB data during pretraining.
-            <a
-              class="site-link"
-              :href="sitePath('assets/TheOmniUSD.pdf#page=7')"
-            >Training and evaluation details ↗</a>
-          </p>
-          <p class="body-copy mt-20px">
-            {{ bowlStacking }}
-          </p>
+                Training and evaluation details
+                <svg
+                  class="align-[-.12em] hero-icon size-1em"
+                  aria-hidden="true"
+                ><use href="#arrow" /></svg>
+              </a>
+            </p>
+          </div>
         </div>
         <div class="reverse pair article:mt-59px desk:grid-cols-[1fr_1.4fr]">
           <figure class="text-center order-2 lt-article:order-0">
@@ -251,8 +244,11 @@ function enlarge(image: ProjectImage) {
             </p>
             <a
               class="text-15px site-link mt-12px inline-block"
-              :href="sitePath('assets/TheOmniUSD.pdf#page=8')"
-            >View the full comparison ↗</a>
+              :href="`${report}#page=8`"
+            >View the full comparison <svg
+              class="align-[-.12em] hero-icon size-1em"
+              aria-hidden="true"
+            ><use href="#arrow" /></svg></a>
           </div>
         </div>
       </section>

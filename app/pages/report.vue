@@ -3,7 +3,7 @@ import { NuxtLink } from '#components'
 import ProjectCitation from '~/components/ProjectCitation.vue'
 import { useAcademicSeo } from '~/composables/academicSeo'
 import { useSitePath } from '~/composables/sitePath'
-import { abstract, appName, publicationDate, reportTitle, researchGroup } from '#shared/project'
+import { abstract, appName, publicationDate, reportFiles, reportTitle, researchGroup } from '#shared/project'
 
 useAcademicSeo('report')
 const sitePath = useSitePath()
@@ -44,13 +44,13 @@ const sitePath = useSitePath()
       <div class="text-14px mt-24px flex flex-wrap gap-x-22px gap-y-12px items-center">
         <a
           class="text-white font-550 px-18px py-11px rounded-full bg-heading hover:bg-accent"
-          :href="sitePath('report/TheOmniUSD.pdf')"
+          :href="sitePath(reportFiles.pdf)"
         >
           Read PDF (4.5 MB)
         </a>
         <a
           class="site-link"
-          :href="sitePath('assets/TheOmniUSD.pdf')"
+          :href="sitePath(reportFiles.original)"
         >High-resolution PDF (51 MB)</a>
         <a
           class="site-link"

@@ -9,6 +9,11 @@ export const reportTitle = `${appName}: ${subtitle}`
 export const reportDescription = 'Technical report by The Open Reality Research on designing, simulating, and evaluating articulated OpenUSD assets for robotics, animation, and CAD.'
 export const reportUrl = `${projectUrl}report/`
 export const reportPdf = `${reportUrl}TheOmniUSD.pdf`
+const reportRevision = '20261225-3'
+export const reportFiles = {
+  pdf: `report/TheOmniUSD.pdf?v=${reportRevision}`,
+  original: `assets/TheOmniUSD.pdf?v=${reportRevision}`,
+}
 export const publicationDate = '2026-12'
 
 // The author-written abstract on page 1 of the technical report.

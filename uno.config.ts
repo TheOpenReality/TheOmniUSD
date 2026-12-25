@@ -54,6 +54,7 @@ export default defineConfig({
   preflights: [{
     getCSS: () => `
       @font-face{font-family:Inter;src:url(/assets/fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+      @font-face{font-family:Inter;src:url(/assets/fonts/inter-greek.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0370-03FF}
       @font-face{font-family:Plex;src:url(/assets/fonts/plex.woff2) format('woff2');font-display:swap}
     `,
   }],
@@ -92,18 +93,6 @@ export default defineConfig({
       'lt-desk:gap-25px lt-desk:grid-cols-[1fr_1fr] lt-desk:text-16px',
       'lt-article:grid-cols-1 lt-article:gap-18px lt-article:mt-22px lt-article:mb-32px',
     ].join(' '),
-    'results-table': [
-      'mt-24px mx-auto mb-10px w-full text-right text-16px tabular-nums leading-[1.4]',
-      'lt-article:text-14px',
-      '[&_:is(td,th)]:py-10px [&_:is(td,th)]:px-7px',
-      'lt-article:[&_:is(td,th)]:py-8px lt-article:[&_:is(td,th)]:px-5px',
-      '[&_th]:font-530 [&_th:first-child]:text-left',
-      '[&_thead_th]:border-y-1.6px [&_thead_th]:border-[#495056]',
-      '[&_tbody_:is(th,td)]:border-b [&_tbody_:is(th,td)]:border-[#dce0e4]',
-      '[&_tbody_tr:last-child_:is(th,td)]:border-[#495056]',
-      '[&_td:last-child]:font-650 [&_td:last-child]:text-[#0a608e]',
-    ].join(' '),
-    'sample-size': 'inline-block text-muted text-13px font-400 min-w-58px lt-desk:block',
     'modal': 'm-auto max-w-94vw backdrop:bg-[#111821f2]',
     'player-controls': 'flex items-center justify-between py-10px px-16px gap-12px lt-film:p-8px lt-film:gap-4px',
     'player-button': 'cursor-pointer text-white text-24px leading-[1.2] rounded-5px py-4px px-8px hover:bg-[#2d414f]',
