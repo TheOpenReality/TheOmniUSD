@@ -1,9 +1,13 @@
 import { useHead, useSeoMeta } from '#app'
 import { useSchemaOrg } from '#imports'
-import { abstract, appDescription, appName, libraryUrl, projectUrl, publicationDate, reportDescription, reportPdf, reportTitle, reportUrl, researchGroup, subtitle } from '#shared/project'
+import {
+  abstract, appDescription, appName, bibtexUrl, libraryUrl, projectUrl, publicationDate,
+  reportDescription, reportPdf, reportTitle, reportUrl, researchGroup, subtitle,
+} from '#shared/project'
 
 const keywords = ['OpenUSD', 'articulated 3D assets', 'robot learning', 'physics simulation', 'animation', 'industrial design']
 const image = `${projectUrl}assets/collection.webp`
+const fullAbstract = abstract.join(' ')
 const organization = {
   '@type': 'Organization',
   '@id': `${projectUrl}#organization`,
@@ -16,7 +20,7 @@ const dataset = {
   '@type': 'Dataset',
   '@id': `${projectUrl}#dataset`,
   'name': appName,
-  'description': abstract.join(' '),
+  'description': fullAbstract,
   'url': projectUrl,
   'sameAs': libraryUrl,
   'creator': { '@id': organization['@id'] },
@@ -31,7 +35,7 @@ const article = {
   'name': reportTitle,
   'headline': reportTitle,
   'genre': 'Technical report',
-  'abstract': abstract.join(' '),
+  'abstract': fullAbstract,
   'datePublished': publicationDate,
   'inLanguage': 'en',
   'isAccessibleForFree': true,
@@ -71,7 +75,7 @@ export function useAcademicSeo(page: 'dataset' | 'report') {
     ],
     link: [
       { rel: 'alternate', type: 'text/markdown', href: `${projectUrl}raw/${isReport ? 'report' : 'index'}.md`, title },
-      { rel: 'alternate', type: 'application/x-bibtex', href: `${reportUrl}TheOmniUSD.bib`, title: 'BibTeX' },
+      { rel: 'alternate', type: 'application/x-bibtex', href: bibtexUrl, title: 'BibTeX' },
       { rel: 'alternate', type: 'application/pdf', href: reportPdf, title: reportTitle },
     ],
   })

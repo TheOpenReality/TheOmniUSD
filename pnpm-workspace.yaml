@@ -54,4 +54,5 @@ catalogs:
     vue-tsc: ^3.3.11
   frontend:
     '@vueuse/core': ^14.4.0
+    morphicons: ^2.0.2
     vue: ^3.5.42

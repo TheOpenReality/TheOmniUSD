@@ -2,10 +2,15 @@ import { writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { defineLink } from 'unhead'
 import { pwa } from './app/config/pwa'
-import { appDescription, appName, libraryUrl, projectUrl, reportPdf, reportUrl } from './shared/project'
+import { appDescription, appName, bibtexUrl, libraryUrl, projectUrl, reportFiles, reportPdf, reportUrl } from './shared/project'
 
 const site = new URL(projectUrl)
 const baseURL = process.env.NUXT_APP_BASE_URL || site.pathname
+const markdownPages: Record<string, string> = {
+  '/raw/index.md': projectUrl,
+  '/raw/report.md': reportUrl,
+}
+const markdownRoutes = Object.keys(markdownPages)
 
 export default defineNuxtConfig({
   modules: [
@@ -47,6 +52,9 @@ export default defineNuxtConfig({
   },
 
   experimental: {
+    defaults: {
+      nuxtLink: { prefetchOn: { visibility: false, interaction: true } },
+    },
     payloadExtraction: 'client',
     typedPages: true,
   },
@@ -57,21 +65,20 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: false,
       routes: [
-        '/', '/report/', '/report/TheOmniUSD.bib', '/sitemap.xml',
-        '/.well-known/api-catalog', '/sitemap.md',
-        '/raw/index.md', '/raw/report.md',
+        '/', '/report/', `/${reportFiles.bibtex}`, '/sitemap.xml',
+        '/.well-known/api-catalog', '/sitemap.md', ...markdownRoutes,
       ],
     },
     hooks: {
-      // GitHub Pages serves files directly and cannot negotiate on the Accept header.
       async 'prerender:generate'(route, nitro) {
-        if (route.route === '/sitemap.md' && route.contents) {
+        if (!route.contents) return
+        if (route.route === '/sitemap.md') {
           route.contents = route.contents.replace(/^> .*$/m, '> Follow the Markdown links below to read each page without JavaScript.')
-        }
-        if (!['/raw/index.md', '/raw/report.md'].includes(route.route) || !route.contents)
           return
+        }
 
-        const canonical = route.route === '/raw/index.md' ? projectUrl : reportUrl
+        const canonical = markdownPages[route.route]
+        if (!canonical) return
         route.contents = route.contents.replace(/^canonical_url: .*$/m, `canonical_url: "${canonical}"`)
         await writeFile(join(nitro.options.output.publicDir, basename(route.route)), route.contents)
       },
@@ -84,10 +91,7 @@ export default defineNuxtConfig({
     robots: { aiPolicy: false },
     skills: false,
     discovery: {
-      links: [
-        { rel: 'service-doc', anchor: '/', href: '/raw/index.md', type: 'text/markdown' },
-        { rel: 'service-doc', anchor: '/', href: '/raw/report.md', type: 'text/markdown' },
-      ],
+      links: markdownRoutes.map(href => ({ rel: 'service-doc', anchor: '/', href, type: 'text/markdown' })),
     },
   },
 
@@ -98,12 +102,9 @@ export default defineNuxtConfig({
     },
   },
 
-  explicitImports: {
-    mode: 'strict',
-  },
+  explicitImports: { mode: 'strict' },
   linkChecker: {
     skipInspections: ['no-uppercase-chars'],
-    // The checker looks up local files with the project prefix. Verify the actual output in test:pages.
     excludeLinks: [`${baseURL}report/`, `${baseURL}report/**`],
   },
   llms: {
@@ -117,7 +118,7 @@ export default defineNuxtConfig({
         links: [
           { title: 'Asset library', href: libraryUrl },
           { title: 'Technical report (PDF)', href: reportPdf },
-          { title: 'BibTeX', href: `${reportUrl}TheOmniUSD.bib` },
+          { title: 'BibTeX', href: bibtexUrl },
         ],
       },
     ],
@@ -125,7 +126,6 @@ export default defineNuxtConfig({
   ogImage: { enabled: false },
 
   pwa,
-  // A project site cannot publish at the domain root.
   robots: { robotsTxt: false },
   schemaOrg: { defaults: false, reactive: true },
 

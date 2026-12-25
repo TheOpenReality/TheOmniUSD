@@ -16,7 +16,12 @@ export const details: ProjectImage[] = [
   { id: 'joint-9', alt: 'Mixer pan knobs and mute buttons', caption: 'Pan and mute controls' },
 ]
 
-export const galleries = [
+interface Gallery {
+  name: string
+  images: ProjectImage[]
+}
+
+export const galleries: [Gallery, ...Gallery[]] = [
   {
     name: 'Rooms',
     images: [
@@ -55,4 +60,10 @@ export const galleries = [
       { id: 'cad-3', alt: 'Exploded assembly' },
     ],
   },
-] satisfies { name: string, images: ProjectImage[] }[]
+]
+
+const imageGroups = [details, ...galleries.map(gallery => gallery.images)]
+
+export function imageGroup(image: ProjectImage) {
+  return imageGroups.find(group => group.some(item => item.id === image.id)) ?? [image]
+}

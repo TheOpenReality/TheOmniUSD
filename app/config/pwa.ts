@@ -17,9 +17,8 @@ export const pwa: ModuleOptions = {
     ],
   },
   workbox: {
-    // Cache the page and posters. Large videos and the report stay on demand.
     globPatterns: ['index.html', 'report/index.html', 'report/*.bib', '_nuxt/**/*.{js,css}', '**/*.{woff2,webp}'],
-    // Use the directory URL directly so Workbox can serve it offline without a redirect.
+    ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^_b$/],
     modifyURLPrefix: { 'report/index.html': 'report/' },
     inlineWorkboxRuntime: true,
     navigateFallback: null,

@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { useHead } from '#app'
-import { NuxtPage, VitePwaManifest } from '#components'
-
-useHead({ bodyAttrs: { class: 'site-body' } })
+import { Body, NuxtPage, NuxtRouteAnnouncer, VitePwaManifest } from '#components'
 </script>
 
 <template>
+  <Body class="site-body" />
   <VitePwaManifest />
+  <NuxtRouteAnnouncer />
   <NuxtPage />
 </template>

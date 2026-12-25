@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { useHead } from '#app'
+import { useSeoMeta } from '#app'
 import { NuxtLink } from '#components'
 import { appName } from '#shared/project'
 
-useHead({ title: `Page not found · ${appName}`, meta: [{ name: 'robots', content: 'noindex' }] })
+useSeoMeta({ title: `Page not found · ${appName}`, robots: 'noindex' })
 </script>
 
 <template>

@@ -12,7 +12,6 @@ interface PolicyPlot {
   groups: { label: string, rates: string[] }[]
 }
 
-// Keep the displayed precision of each rate from Figure 7 in both HTML and Markdown.
 export const policyPlots: PolicyPlot[] = [
   {
     policy: 'π',

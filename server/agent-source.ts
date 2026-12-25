@@ -1,7 +1,10 @@
 import type { AgentContentSource, AgentListEntry } from 'nuxt-agent-discovery'
-import { filmGroups } from '#shared/films'
+import { filmGroups, filmTitle } from '#shared/films'
 import { collection, details, galleries, type ProjectImage } from '#shared/images'
-import { abstract, appDescription, appName, citation, libraryUrl, projectUrl, reportDescription, reportFiles, reportPdf, reportTitle, reportUrl, researchGroup, subtitle } from '#shared/project'
+import {
+  abstract, appDescription, appName, bibtexUrl, citation, libraryUrl, projectUrl, publicationLabel,
+  reportDescription, reportFiles, reportPdf, reportTitle, reportUrl, researchGroup, subtitle,
+} from '#shared/project'
 import { bowlStacking, figureNote, policyPlots, rehearsal, trainingSummary } from '#shared/research'
 
 const resources = [
@@ -10,16 +13,16 @@ const resources = [
   `- [Report and abstract](${reportUrl})`,
   `- [Technical report (PDF, 4.5 MB)](${reportPdf})`,
   `- [High-resolution report (PDF, 51 MB)](${projectUrl}${reportFiles.original})`,
-  `- [BibTeX](${reportUrl}TheOmniUSD.bib)`,
+  `- [BibTeX](${bibtexUrl})`,
   '- [Project repository](https://github.com/TheOpenReality/TheOmniUSD)',
 ].join('\n')
 
 const demonstrations = filmGroups.map(group => [
   `### ${group.name}`,
   group.note,
-  group.films.map(({ id, title, label, cues }) => {
-    const times = cues.map(([seconds, name]) => `${name} (${seconds}s)`).join(', ')
-    const video = `[${title} · ${label}](${projectUrl}assets/demos/${id}.mp4)`
+  group.films.map((film) => {
+    const times = film.cues.map(([seconds, name]) => `${name} (${seconds}s)`).join(', ')
+    const video = `[${filmTitle(film)}](${projectUrl}assets/demos/${film.id}.mp4)`
     return times ? `- ${video} — ${times}` : `- ${video}`
   }).join('\n'),
 ].join('\n\n'))
@@ -78,7 +81,7 @@ const pages = [
     description: reportDescription,
     markdown: [
       `# ${reportTitle}`,
-      `${researchGroup} · Technical report · December 2026`,
+      `${researchGroup} · Technical report · ${publicationLabel}`,
       '## Abstract',
       ...abstract,
       resources,

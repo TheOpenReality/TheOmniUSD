@@ -30,6 +30,7 @@
     "@vueuse/nuxt": "catalog:build",
     "eslint": "catalog:dev",
     "h3": "catalog:build",
+    "morphicons": "catalog:frontend",
     "nuxt": "catalog:build",
     "nuxt-agent-discovery": "catalog:build",
     "nuxt-explicit-imports": "catalog:build",

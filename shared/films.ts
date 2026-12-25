@@ -2,7 +2,19 @@ export interface Film {
   id: string
   title: string
   label: string
+  preview?: string
   cues: [seconds: number, label: string][]
+}
+
+interface FilmGroup {
+  name: string
+  note: string
+  films: Film[]
+  showTitles?: boolean
+}
+
+export function filmTitle(film: Film) {
+  return `${film.title} · ${film.label}`
 }
 
 const assemblyCues: Film['cues'] = [
@@ -12,12 +24,13 @@ const assemblyCues: Film['cues'] = [
   [6.5, 'Returning'],
 ]
 
-export const filmGroups = [
+export const filmGroups: [FilmGroup, ...FilmGroup[]] = [
   {
     name: 'Robotics',
+    showTitles: true,
     note: 'The first four clips show scripted interactions in PhysX. The X5 stacks bowls in MuJoCo. The air fryer clip shows the third trial of Smooth v1, the one success in five trials.',
     films: [
-      { id: 'g1', title: 'Unitree G1', label: 'Piano keys', cues: [[1.6, 'C3 contact']] },
+      { id: 'g1', title: 'Unitree G1', label: 'Piano keys', preview: 'Robot simulation', cues: [[1.6, 'C3 contact']] },
       { id: 'drawer', title: 'Google Robot', label: 'Tool drawer', cues: [] },
       { id: 'aloha', title: 'ALOHA', label: 'Microwave', cues: [] },
       { id: 'server', title: 'UR10e', label: 'Drive carrier', cues: [] },
@@ -38,7 +51,7 @@ export const filmGroups = [
     name: 'Games & animation',
     note: 'The full videos pair each rendered scene with its Blender rig. The nine animations after the piano include 44 input cues. Select a cue to inspect the corresponding frame.',
     films: [
-      { id: 'motion00', title: 'Animation', label: 'Piano', cues: [[10.1875, 'Frame 245']] },
+      { id: 'motion00', title: 'Animation', label: 'Piano', preview: 'Character animation', cues: [[10.1875, 'Frame 245']] },
       {
         id: 'motion01',
         title: 'Animation',
@@ -152,7 +165,7 @@ export const filmGroups = [
     name: 'Industrial design',
     note: 'Each eight-second clip keeps the intact product in view as the second copy separates into groups and reassembles.',
     films: [
-      { id: 'cad01', title: 'Assembly', label: 'Grand piano', cues: assemblyCues },
+      { id: 'cad01', title: 'Assembly', label: 'Grand piano', preview: 'Industrial design', cues: assemblyCues },
       { id: 'cad02', title: 'Assembly', label: 'Blender', cues: assemblyCues },
       { id: 'cad03', title: 'Assembly', label: 'Coffee grinder', cues: assemblyCues },
       { id: 'cad04', title: 'Assembly', label: 'Record player', cues: assemblyCues },
@@ -164,6 +177,12 @@ export const filmGroups = [
       { id: 'cad10', title: 'Assembly', label: 'Monitor', cues: assemblyCues },
     ],
   },
-] satisfies { name: string, note: string, films: Film[] }[]
+]
 
-export const films: Film[] = filmGroups.flatMap(group => group.films)
+export const films = filmGroups.flatMap(group => group.films)
+export const previews = films.filter(film => film.preview)
+
+export const trainingFilms: Film[] = [
+  { id: 'clock', title: 'Training demonstration', label: 'Chess clock', cues: [] },
+  { id: 'ferry', title: 'Training demonstration', label: 'Toy ferry', cues: [] },
+]

@@ -3,8 +3,8 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, sep } from 'node:path'
 import test from 'node:test'
 import { extractText, getDocumentProxy } from 'unpdf'
-import { collection, details, galleries } from '../shared/images.ts'
-import { films } from '../shared/films.ts'
+import { collection, details, galleries, imageGroup } from '../shared/images.ts'
+import { films, previews, trainingFilms } from '../shared/films.ts'
 import { abstract, citation, libraryUrl, projectUrl, publicationDate, reportFiles, reportPdf, reportTitle, reportUrl, researchGroup } from '../shared/project.ts'
 import { policyPlots } from '../shared/research.ts'
 
@@ -22,7 +22,6 @@ function read(path) {
 }
 
 function checkFile(path) {
-  // Check case even when the development filesystem is case-insensitive.
   assert.ok(files.has(path) && statSync(join(root, path)).isFile(), `Missing file: ${path}`)
 }
 
@@ -41,6 +40,7 @@ function checkLink(link) {
 test('both static pages link to published files under the Pages path', () => {
   for (const { file } of pages) {
     const html = read(file)
+    assert.match(html, /<body\b[^>]*class="[^"]*\bsite-body\b/)
     assert.match(html, /<h1\b/)
     assert.ok(html.includes(`href="${base}${reportFiles.original}"`))
     for (const [, url] of html.matchAll(/\b(?:href|src|poster)="([^"]+)"/g))
@@ -94,6 +94,13 @@ async function pdfPages(path) {
     await pdf.loadingTask.destroy()
   }
 }
+
+test('highlighting preserves the exact BibTeX text on both pages', () => {
+  for (const { file } of pages) {
+    const markup = read(file).match(/id="bibtex".*?<pre\b[^>]*>(.*?)<\/pre>/s)?.[1]
+    assert.equal(markup?.replace(/<[^>]+>/g, ''), citation, file)
+  }
+})
 
 test('the report exposes the full abstract, BibTeX and a searchable PDF under 5 MB', async () => {
   const body = read('report/index.html').split('<article>')[1].split('</article>')[0]
@@ -177,16 +184,54 @@ test('the web app opens under the project path and leaves videos and PDFs on dem
   const worker = read('sw.js')
   assert.doesNotMatch(worker, /\.(?:pdf|mp4)\b/i)
   assert.match(worker, /url:"report\/"/)
+  for (const { file } of pages)
+    assert.ok(worker.includes(`url:"${file.replace('index.html', '_payload.json')}"`))
 })
 
-test('all video and scene tabs have their media in the published site', () => {
+test('the homepage starts on the middle preview with all piano keys and videos on demand', () => {
+  const html = read('index.html')
+  const header = html.split('</header>')[0]
+  const cards = [...header.matchAll(/<button\b([^>]*?)data-open="([^"]+)"/g)]
+  assert.deepEqual(cards.map(card => card[2]), previews.map(film => film.id))
+  assert.deepEqual(cards.filter(card => /\bchosen\b/.test(card[1])).map(card => card[2]), ['motion00'])
+  const keys = header.match(/<i\b[^>]*\bpiano-key\b[^>]*>/g) ?? []
+  assert.equal(keys.length, 52)
+  assert.equal(keys.filter(key => /\bblack\b/.test(key)).length, 36)
+  const css = [...files].filter(file => file.endsWith('.css')).map(read).join('')
+  assert.match(css, /\.black::?after\b/)
+  assert.match(css, /\.piano-key\.lit\{[^}]*background-color:[^;}]*#5379ef/)
+  assert.match(css, /\.piano-key\.lit::?after\{[^}]*background-color:[^;}]*#2043bb/)
+  assert.match(css, /\.site-body\{[^}]*font-family:/)
+  const videos = html.match(/<video\b[^>]*>/g) ?? []
+  assert.equal(videos.length, previews.length + 4)
+  const controls = html.match(/<button\b[^>]*\bvideo-toggle\b[^>]*>/g) ?? []
+  assert.equal(controls.length, 4)
+  for (const control of controls)
+    assert.match(control, /aria-label="Play [^"]+"/)
+  for (const video of videos) {
+    assert.match(video, /preload="none"/)
+    assert.doesNotMatch(video, /\s(?:autoplay|controls)(?=[\s=>])/)
+  }
+})
+
+test('expanded images follow the thumbnail order within their own group', () => {
+  assert.deepEqual(imageGroup(collection), [collection])
+  for (const group of [details, ...galleries.map(gallery => gallery.images)]) {
+    for (const image of group) {
+      assert.deepEqual(imageGroup({ ...image }), group, image.id)
+      checkFile(`assets/${image.id}.webp`)
+    }
+  }
+})
+
+test('all video tabs have their media in the published site', () => {
   assert.equal(new Set(films.map(film => film.id)).size, films.length)
   for (const { id } of films) {
     checkFile(`assets/demos/${id}.mp4`)
     checkFile(`assets/demos/${id}.webp`)
   }
-  for (const { images } of galleries) {
-    for (const { id } of images)
-      checkFile(`assets/${id}.webp`)
+  for (const { id } of trainingFilms) {
+    checkFile(`assets/videos/${id}.mp4`)
+    checkFile(`assets/videos/${id}.webp`)
   }
 })
