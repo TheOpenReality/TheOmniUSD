@@ -17,6 +17,13 @@ const pages = [
   { file: 'report/index.html', canonical: reportUrl, entity: 'ScholarlyArticle', markdown: 'report.md' },
 ]
 
+test('README BibTeX citation does not contain Liquid interpolation delimiters', () => {
+  const readme = readFileSync('README.md', 'utf8')
+  const citationBlock = readme.split('```bibtex\n')[1]?.split('\n```')[0]
+  assert.ok(citationBlock)
+  assert.doesNotMatch(citationBlock, /{{/)
+})
+
 function read(path) {
   return readFileSync(join(root, path), 'utf8')
 }

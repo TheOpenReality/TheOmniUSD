@@ -41,8 +41,8 @@ We collected **5,340 robot demonstrations** across 2,670 layouts with 68 target 
 
 ```bibtex
 @techreport{theomniusd2026,
-  title = {{TheOmniUSD}: A Comprehensive Dataset of Sim-Ready 3D Assets},
-  author = {{The Open Reality Research}},
+  title = { {TheOmniUSD}: A Comprehensive Dataset of Sim-Ready 3D Assets},
+  author = { {The Open Reality Research}},
   institution = {The Open Reality Research},
   year = {2026},
   month = dec
