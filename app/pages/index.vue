@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { shallowRef, useTemplateRef } from 'vue'
 import {
-  ApplicationVideos, ArticulatedAssets, LazyFilmPlayer, LazyImageViewer, NuxtLink,
+  ApplicationVideos, ArticulatedAssets, LazyFilmPlayer, LazyImageViewer, MaterialEditor, NuxtLink,
   ProjectCitation, ProjectFigure, ProjectHeader, ProjectIcon, SceneGallery, SimulationLearning,
 } from '#components'
 import { useAcademicSeo } from '~/composables/academicSeo'
@@ -64,6 +64,7 @@ const media = shallowRef<Film | ProjectImage>()
         data-reveal
         @enlarge="media = $event"
       />
+      <MaterialEditor data-reveal />
       <SimulationLearning
         data-reveal
         @play="media = $event"
