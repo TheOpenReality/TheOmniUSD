@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>A Comprehensive Dataset of Sim-Ready 3D Assets</strong><br>
-  <a href="https://github.com/TheOpenReality">The Open Reality Research</a>
+  <a href="https://github.com/TheOpenReality">TheOpenReality Research</a>
 </p>
 
 <p align="center">
@@ -42,8 +42,8 @@ We collected **5,340 robot demonstrations** across 2,670 layouts with 68 target 
 ```bibtex
 @techreport{theomniusd2026,
   title = {{TheOmniUSD}: A Comprehensive Dataset of Sim-Ready 3D Assets},
-  author = {{The Open Reality Research}},
-  institution = {The Open Reality Research},
+  author = {{TheOpenReality Research}},
+  institution = {TheOpenReality Research},
   year = {2026},
   month = dec
 }

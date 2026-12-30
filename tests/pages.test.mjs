@@ -95,6 +95,20 @@ async function pdfPages(path) {
   }
 }
 
+test('project pages and citation files keep both brand names intact', () => {
+  assert.equal(researchGroup, 'TheOpenReality Research')
+  assert.ok(reportTitle.startsWith('TheOmniUSD:'))
+  const outputs = [
+    ...pages.flatMap(({ file, markdown }) => [file, markdown]),
+    reportFiles.bibtex, 'llms.txt', 'llms-full.txt', 'manifest.webmanifest', 'ASSET-LICENSE.md',
+  ]
+  for (const file of outputs) {
+    const text = read(file).replace(/<[^>]+>/g, '')
+    assert.doesNotMatch(text, /The\s+(?:Open\s*Reality|Omni\s*USD)|The(?:Open\s+Reality|Omni\s+USD)/i, file)
+    assert.ok(text.includes(researchGroup), file)
+  }
+})
+
 test('highlighting preserves the exact BibTeX text on both pages', () => {
   for (const { file } of pages) {
     const markup = read(file).match(/id="bibtex".*?<pre\b[^>]*>(.*?)<\/pre>/s)?.[1]
@@ -110,7 +124,9 @@ test('the report exposes the full abstract, BibTeX and a searchable PDF under 5 
   assert.ok(statSync(join(root, 'report/TheOmniUSD.pdf')).size < 5_000_000)
   const original = await pdfPages('assets/TheOmniUSD.pdf')
   const compact = await pdfPages('report/TheOmniUSD.pdf')
-  assert.ok(compact[0].includes(reportTitle) && compact[0].includes(researchGroup))
+  // The December 26 PDF predates the website's revised byline.
+  const pdfAuthor = reportFiles.pdf.endsWith('?v=20261226-1') ? 'The Open Reality Research' : researchGroup
+  assert.ok(compact[0].includes(reportTitle) && compact[0].includes(pdfAuthor))
   assert.match(compact.at(-1), /References/)
   assert.deepEqual(compact, original)
 })
