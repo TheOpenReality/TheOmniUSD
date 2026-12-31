@@ -3,13 +3,15 @@ export const subtitle = 'A Comprehensive Dataset of Sim-Ready 3D Assets'
 export const researchGroup = 'TheOpenReality Research'
 export const appDescription = `${researchGroup} presents articulated OpenUSD assets for robot learning, animation and industrial design.`
 export const libraryUrl = 'https://omniusd.theopenreality.com/'
+export const pluginUrl = 'https://github.com/TheOpenReality/omniusd-plugins'
+export const pluginInstallUrl = `${libraryUrl}get-started.md`
 export const projectUrl = 'https://theopenreality.github.io/TheOmniUSD/'
 
 export const reportTitle = `${appName}: ${subtitle}`
 export const reportDescription = `Technical report by ${researchGroup} on designing, simulating, and evaluating articulated OpenUSD assets for robotics, animation, and CAD.`
 export const reportUrl = `${projectUrl}report/`
 export const reportPdf = `${reportUrl}TheOmniUSD.pdf`
-const reportRevision = '20261231-1'
+const reportRevision = '20261231-2'
 export const reportFiles = {
   pdf: `report/TheOmniUSD.pdf?v=${reportRevision}`,
   original: `assets/TheOmniUSD.pdf?v=${reportRevision}`,

@@ -2,7 +2,7 @@ import type { AgentContentSource, AgentListEntry } from 'nuxt-agent-discovery'
 import { filmGroups, filmTitle } from '#shared/films'
 import { collection, details, galleries, type ProjectImage } from '#shared/images'
 import {
-  abstract, appDescription, appName, bibtexUrl, citation, libraryUrl, projectUrl, publicationLabel,
+  abstract, appDescription, appName, bibtexUrl, citation, libraryUrl, pluginInstallUrl, pluginUrl, projectUrl, publicationLabel,
   reportDescription, reportFiles, reportPdf, reportTitle, reportUrl, researchGroup, subtitle,
 } from '#shared/project'
 import { bowlStacking, figureNote, policyPlots, rehearsal, trainingSummary } from '#shared/research'
@@ -10,6 +10,8 @@ import { bowlStacking, figureNote, policyPlots, rehearsal, trainingSummary } fro
 const resources = [
   `- [Interactive project page](${projectUrl})`,
   `- [Asset library](${libraryUrl})`,
+  `- [Plugin installation guide](${pluginInstallUrl})`,
+  `- [Plugin repository](${pluginUrl})`,
   `- [Report and abstract](${reportUrl})`,
   `- [Technical report (PDF, 4.6 MB)](${reportPdf})`,
   `- [High-resolution report (PDF, 51 MB)](${projectUrl}${reportFiles.original})`,

@@ -4,8 +4,8 @@ import { computed, nextTick, onUnmounted, ref, useTemplateRef } from 'vue'
 import { ProjectIcon } from '#components'
 import { useMediaPreferences, useVideoPlayer } from '~/composables/media'
 import { useSitePath } from '~/composables/sitePath'
+import { pluginInstallUrl, pluginUrl } from '#shared/project'
 
-const plugin = 'https://github.com/The-Open-Reality-Research/omniusd-plugins'
 const finishes = [
   {
     id: 'original', title: 'Original', paint: '#237981', accent: '#eee9db',
@@ -317,7 +317,7 @@ async function copyPrompt() {
         <div class="actions">
           <a
             class="group primary-action"
-            :href="`${plugin}/blob/main/get-started.md`"
+            :href="pluginInstallUrl"
             target="_blank"
             rel="noopener"
           >
@@ -328,7 +328,7 @@ async function copyPrompt() {
           </a>
           <a
             class="group site-link"
-            :href="plugin"
+            :href="pluginUrl"
             target="_blank"
             rel="noopener"
           >

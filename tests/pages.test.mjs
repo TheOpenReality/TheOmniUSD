@@ -52,6 +52,15 @@ test('both static pages link to published files under the Pages path', () => {
   assert.deepEqual([...files].filter(path => path.startsWith('.')).sort(), ['.nojekyll', '.well-known', '.well-known/api-catalog'])
 })
 
+test('the material editor and agent resources link to the current plugin and installation guide', () => {
+  const editor = read('index.html').split('id="material-editor"')[1].split('</section>')[0]
+  for (const url of ['https://github.com/TheOpenReality/omniusd-plugins', 'https://omniusd.theopenreality.com/get-started.md']) {
+    assert.ok(editor.includes(`href="${url}"`), url)
+    for (const file of ['index.md', 'report.md', 'llms.txt', 'llms-full.txt'])
+      assert.ok(read(file).includes(`](${url})`), `${file} is missing ${url}`)
+  }
+})
+
 test('scholarly metadata, canonical URLs and sitemap agree before hydration', () => {
   const locations = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1])
   assert.deepEqual(locations.sort(), pages.map(page => page.canonical).sort())
