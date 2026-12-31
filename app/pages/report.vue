@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useTemplateRef } from 'vue'
-import { NuxtLink, ProjectCitation, ProjectIcon } from '#components'
+import { NuxtLink, ProjectAuthors, ProjectCitation, ProjectIcon } from '#components'
 import { useAcademicSeo } from '~/composables/academicSeo'
 import { useScrollReveal } from '~/composables/scrollReveal'
 import { useSitePath } from '~/composables/sitePath'
-import { abstract, appName, publicationDate, publicationLabel, reportFiles, reportTitle, researchGroup } from '#shared/project'
+import { abstract, appName, publicationDate, publicationLabel, reportFiles, reportPdfSize, reportTitle, researchGroup } from '#shared/project'
 
 useAcademicSeo('report')
 useScrollReveal(useTemplateRef('content'))
@@ -36,8 +36,15 @@ const sitePath = useSitePath()
       <h1 class="text-36px text-heading leading-[1.15] tracking-[-.045em] font-670 text-balance lt-article:text-25px">
         {{ reportTitle }}
       </h1>
-      <p class="text-16px mt-12px lt-article:text-14px">
-        <span class="font-550">{{ researchGroup }}</span> · <time :datetime="publicationDate">{{ publicationLabel }}</time>
+      <ProjectAuthors
+        id="authors"
+        class="mx--7px mt-17px scroll-mt-28px lt-article:mx--5px [&_summary]:mx-7px! lt-article:[&_summary]:mx-5px!"
+      />
+      <p class="text-14px text-muted mt-5px">
+        Published by <span class="font-550 whitespace-nowrap">{{ researchGroup }}</span> <span class="lt-article:hidden">· </span><time
+          :datetime="publicationDate"
+          class="whitespace-nowrap lt-article:block"
+        >{{ publicationLabel }}</time>
       </p>
       <h2 class="subheading mt-28px lt-article:mt-16px">
         Abstract
@@ -59,7 +66,7 @@ const sitePath = useSitePath()
             name="document"
             class="size-17px"
           />
-          Read PDF (4.6 MB)
+          Read PDF ({{ reportPdfSize }})
         </a>
         <a
           class="group site-link inline-flex gap-5px min-h-40px items-center"

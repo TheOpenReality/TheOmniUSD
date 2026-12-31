@@ -4,8 +4,8 @@ import { join, sep } from 'node:path'
 import test from 'node:test'
 import { extractText, getDocumentProxy } from 'unpdf'
 import { collection, details, galleries, imageGroup } from '../shared/images.ts'
-import { films, previews, trainingFilms } from '../shared/films.ts'
-import { abstract, citation, libraryUrl, projectUrl, publicationDate, reportFiles, reportPdf, reportTitle, reportUrl, researchGroup } from '../shared/project.ts'
+import { films, previews, projectFilm, trainingFilms } from '../shared/films.ts'
+import { abstract, authors, citation, institutions, libraryUrl, materialEditing, projectUrl, publicationDate, reportFiles, reportPdf, reportPdfSize, reportTitle, reportUrl, researchGroup } from '../shared/project.ts'
 import { policyPlots } from '../shared/research.ts'
 
 const root = '.output/public'
@@ -54,6 +54,9 @@ test('both static pages link to published files under the Pages path', () => {
 
 test('the material editor and agent resources link to the current plugin and installation guide', () => {
   const editor = read('index.html').split('id="material-editor"')[1].split('</section>')[0]
+  assert.ok(editor.includes(materialEditing))
+  assert.ok(read('index.md').includes(materialEditing))
+  assert.ok(read('index.md').includes(`${projectUrl}#material-editor`))
   for (const url of ['https://github.com/TheOpenReality/omniusd-plugins', 'https://omniusd.theopenreality.com/get-started.md']) {
     assert.ok(editor.includes(`href="${url}"`), url)
     for (const file of ['index.md', 'report.md', 'llms.txt', 'llms-full.txt'])
@@ -72,7 +75,6 @@ test('scholarly metadata, canonical URLs and sitemap agree before hydration', ()
     assert.match(head, /name="robots" content="index, follow/)
     for (const [name, content] of Object.entries({
       citation_title: reportTitle,
-      citation_author: researchGroup,
       citation_publication_date: publicationDate.replace('-', '/'),
       citation_technical_report_institution: researchGroup,
       citation_pdf_url: reportPdf,
@@ -80,13 +82,24 @@ test('scholarly metadata, canonical URLs and sitemap agree before hydration', ()
     })) {
       assert.ok(head.includes(`name="${name}" content="${content}"`), name)
     }
+    const listed = [...head.matchAll(/name="citation_author" content="([^"]+)"/g)].map(match => match[1])
+    assert.deepEqual(listed, authors.map(author => author.name))
+    const keys = [...head.matchAll(/data-hid="(report-author-\d+)"/g)].map(match => match[1])
+    assert.equal(new Set(keys).size, authors.length)
     const script = html.match(/<script [^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)
     const graph = JSON.parse(script[1])['@graph']
     const byType = type => graph.find(node => node['@type'] === type)
     const article = byType('ScholarlyArticle')
     assert.equal(byType('WebPage').mainEntity['@id'], byType(entity)['@id'])
     assert.equal(byType('Dataset').sameAs, libraryUrl)
-    assert.equal(article.author['@id'], byType('Organization')['@id'])
+    assert.equal(article.publisher['@id'], byType('Organization')['@id'])
+    assert.deepEqual(article.author.map(person => person.name), authors.map(author => author.name))
+    for (const [index, author] of authors.entries()) {
+      const person = article.author[index]
+      assert.equal(person['@type'], 'Person')
+      const affiliations = [person.affiliation].flat().map(affiliation => affiliation.name)
+      assert.deepEqual(affiliations, author.affiliations.map(id => institutions[id - 1]))
+    }
     assert.equal(article.headline, reportTitle)
     assert.equal(article.encoding.contentUrl, reportPdf)
     assert.equal(article.abstract, abstract.join(' '))
@@ -118,6 +131,26 @@ test('project pages and citation files keep both brand names intact', () => {
   }
 })
 
+test('bylines, Markdown and citation list the same authors in publication order', () => {
+  const names = authors.map(author => author.name)
+  assert.ok(names.length && new Set(names).size === names.length)
+  const authorField = citation.match(/author = [{]([^}]+)[}]/)?.[1]
+  assert.deepEqual(authorField?.split(/\s+and\s+/), names)
+  for (const { file, markdown } of pages) {
+    const html = read(file)
+    const byline = html.split('aria-label="Report authors"')[1].split('</ol>')[0]
+    const actual = [...byline.matchAll(/<span>([^<]+)<\/span><sup[^>]*>([0-9,]+)<\/sup>/g)]
+    assert.deepEqual(actual.map(m => [m[1], m[2]]), authors.map(a => [a.name, a.affiliations.join(',')]))
+    const text = read(markdown)
+    for (const institution of institutions) {
+      assert.ok(html.includes(institution), institution)
+      assert.ok(text.includes(institution), institution)
+    }
+    for (const name of names)
+      assert.ok(text.includes(name), name)
+  }
+})
+
 test('highlighting preserves the exact BibTeX text on both pages', () => {
   for (const { file } of pages) {
     const markup = read(file).match(/id="bibtex".*?<pre\b[^>]*>(.*?)<\/pre>/s)?.[1]
@@ -131,10 +164,15 @@ test('the report exposes the full abstract, BibTeX and a searchable PDF under 5 
     assert.ok(body.includes(paragraph))
   assert.equal(read('report/TheOmniUSD.bib').trim(), citation)
   assert.ok(statSync(join(root, 'report/TheOmniUSD.pdf')).size < 5_000_000)
+  assert.equal(reportPdfSize, `${(statSync(join(root, 'report/TheOmniUSD.pdf')).size / 1e6).toFixed(1)} MB`)
+  assert.ok(body.includes(reportPdfSize))
   const original = await pdfPages('assets/TheOmniUSD.pdf')
   const compact = await pdfPages('report/TheOmniUSD.pdf')
   assert.ok(compact[0].includes(reportTitle) && compact[0].includes(researchGroup))
+  for (const { name } of authors)
+    assert.ok(compact[0].includes(name), name)
   assert.equal(original.length, 17)
+  assert.match(compact.join(' '), /TheOmniUSD\s+Tools\s+for\s+AI\s+Agents/)
   assert.match(compact[7], /Open-RUA.*1\/9.*7\/9.*JustRUA.*1\/9.*3\/9/s)
   assert.match(compact[15], /Open-RUA.*1\/9.*7\/9.*JustRUA.*1\/9.*3\/9/s)
   assert.match(compact.at(-1), /References/)
@@ -224,6 +262,17 @@ test('the web app opens under the project path and leaves videos and PDFs on dem
   assert.match(worker, /url:"report\/"/)
   for (const { file } of pages)
     assert.ok(worker.includes(`url:"${file.replace('index.html', '_payload.json')}"`))
+})
+
+test('the full project film is linked from the hero and loads only on request', () => {
+  const hero = read('index.html').split('</header>')[0]
+  assert.ok(hero.includes(`href="${base}${projectFilm.video}"`))
+  assert.ok(hero.includes(projectFilm.duration))
+  assert.ok(!hero.includes(`src="${base}${projectFilm.video}"`))
+  for (const file of [projectFilm.video, projectFilm.poster, projectFilm.subtitles])
+    checkFile(file)
+  assert.ok(read(projectFilm.subtitles).startsWith('WEBVTT'))
+  assert.ok(read('index.md').includes(projectUrl + projectFilm.video))
 })
 
 test('the homepage starts on the middle preview with all piano keys and videos on demand', () => {

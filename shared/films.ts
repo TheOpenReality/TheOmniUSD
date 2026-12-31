@@ -1,3 +1,22 @@
+// The narrated project film is independent of the short, silent demo playlists.
+export const projectFilm = {
+  video: 'assets/film/theomniusd-v12.mp4',
+  poster: 'assets/film/theomniusd-v12.webp',
+  subtitles: 'assets/film/theomniusd-v12.zh.vtt',
+  duration: '2:31',
+  chapters: [
+    { start: 0, title: 'Overview' },
+    { start: 12, title: 'Moving parts' },
+    { start: 53, title: 'Production' },
+    { start: 64, title: 'Agent tools' },
+    { start: 83, title: 'Robot learning' },
+    { start: 99, title: 'VLA' },
+    { start: 105, title: 'WAM' },
+    { start: 121, title: 'RUA' },
+    { start: 139, title: 'Results' },
+  ],
+} as const
+
 export interface Film {
   id: string
   title: string

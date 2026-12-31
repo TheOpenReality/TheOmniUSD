@@ -4,7 +4,7 @@ import { computed, nextTick, onUnmounted, ref, useTemplateRef } from 'vue'
 import { ProjectIcon } from '#components'
 import { useMediaPreferences, useVideoPlayer } from '~/composables/media'
 import { useSitePath } from '~/composables/sitePath'
-import { pluginInstallUrl, pluginUrl } from '#shared/project'
+import { materialEditing, pluginInstallUrl, pluginUrl } from '#shared/project'
 
 const finishes = [
   {
@@ -143,8 +143,7 @@ async function copyPrompt() {
       Edit assets with natural language
     </h2>
     <p class="body-copy prose">
-      In Codex or Claude Code, ask TheOmniUSD to change the color, metallic finish or roughness of
-      individual parts. The plugin saves your edits locally in a separate OpenUSD layer.
+      {{ materialEditing }}
     </p>
 
     <div

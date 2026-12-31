@@ -1,11 +1,17 @@
 import type { AgentContentSource, AgentListEntry } from 'nuxt-agent-discovery'
-import { filmGroups, filmTitle } from '#shared/films'
+import { filmGroups, filmTitle, projectFilm } from '#shared/films'
 import { collection, details, galleries, type ProjectImage } from '#shared/images'
 import {
-  abstract, appDescription, appName, bibtexUrl, citation, libraryUrl, pluginInstallUrl, pluginUrl, projectUrl, publicationLabel,
-  reportDescription, reportFiles, reportPdf, reportTitle, reportUrl, researchGroup, subtitle,
+  abstract, appDescription, appName, authors, bibtexUrl, citation, institutions, libraryUrl, materialEditing, pluginInstallUrl, pluginUrl,
+  projectUrl, publicationLabel, reportDescription, reportFiles, reportPdf, reportPdfSize, reportTitle, reportUrl, researchGroup, subtitle,
 } from '#shared/project'
 import { bowlStacking, figureNote, policyPlots, rehearsal, trainingSummary } from '#shared/research'
+
+const byline = [
+  '| Author | Affiliation |',
+  '| --- | --- |',
+  ...authors.map(({ name, affiliations }) => `| ${name} | ${affiliations.map(id => institutions[id - 1]).join(' · ')} |`),
+].join('\n')
 
 const resources = [
   `- [Interactive project page](${projectUrl})`,
@@ -13,7 +19,7 @@ const resources = [
   `- [Plugin installation guide](${pluginInstallUrl})`,
   `- [Plugin repository](${pluginUrl})`,
   `- [Report and abstract](${reportUrl})`,
-  `- [Technical report (PDF, 4.6 MB)](${reportPdf})`,
+  `- [Technical report (PDF, ${reportPdfSize})](${reportPdf})`,
   `- [High-resolution report (PDF, 51 MB)](${projectUrl}${reportFiles.original})`,
   `- [BibTeX](${bibtexUrl})`,
   '- [Project repository](https://github.com/TheOpenReality/TheOmniUSD)',
@@ -56,12 +62,16 @@ const pages = [
       `> ${subtitle}`,
       ...abstract,
       resources,
+      `[Watch the project film (${projectFilm.duration})](${projectUrl}${projectFilm.video}) · [Chinese subtitles](${projectUrl}${projectFilm.subtitles})`,
       images([collection]),
       '## Applications',
       ...demonstrations,
       '## Articulated assets',
       `[Headphones](${projectUrl}materials/media/headphones.mp4) have 20 mm sliders and 90° ear cup swivels. The [record player](${projectUrl}materials/media/record-player.mp4) lid opens 100° and the raised tonearm turns 36°.`,
       images(details),
+      '## TheOmniUSD Tools for AI Agents',
+      materialEditing,
+      `[Compare microwave finishes](${projectUrl}#material-editor)`,
       '## Learning from simulation',
       `[Matched training examples](${projectUrl}materials/media/paired-pickup.mp4) show a [chess clock](${projectUrl}assets/videos/clock.mp4) and a [toy ferry](${projectUrl}assets/videos/ferry.mp4) in the same layout. ${trainingSummary}`,
       '### Closed-loop task success',
@@ -82,6 +92,8 @@ const pages = [
       `[${rehearsal.caption}](${projectUrl}${rehearsal.video}.mp4) · [Results by microwave model](${reportPdf}#page=8)`,
       '## Scene composition',
       ...galleries.map(group => `### ${group.name}\n\n${images(group.images)}`),
+      '## Authors and affiliations',
+      byline,
     ].join('\n\n'),
   },
   {
@@ -91,10 +103,12 @@ const pages = [
     description: reportDescription,
     markdown: [
       `# ${reportTitle}`,
-      `${researchGroup} · Technical report · ${publicationLabel}`,
+      `Technical report published by ${researchGroup} · ${publicationLabel}`,
       '## Abstract',
       ...abstract,
       resources,
+      '## Authors and affiliations',
+      byline,
       '## Citation',
       ['```bibtex', citation, '```'].join('\n'),
     ].join('\n\n'),

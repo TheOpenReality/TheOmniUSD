@@ -1,7 +1,7 @@
 import { useHead, useSeoMeta } from '#app'
 import { useSchemaOrg } from '#imports'
 import {
-  abstract, appDescription, appName, bibtexUrl, libraryUrl, projectUrl, publicationDate,
+  abstract, appDescription, appName, authors, bibtexUrl, institutions, libraryUrl, projectUrl, publicationDate,
   reportDescription, reportPdf, reportTitle, reportUrl, researchGroup, subtitle,
 } from '#shared/project'
 
@@ -39,7 +39,11 @@ const article = {
   'datePublished': publicationDate,
   'inLanguage': 'en',
   'isAccessibleForFree': true,
-  'author': { '@id': organization['@id'] },
+  'author': authors.map(({ name, affiliations }) => ({
+    '@type': 'Person',
+    'name': name,
+    'affiliation': affiliations.map(id => ({ '@type': 'Organization', 'name': institutions[id - 1] })),
+  })),
   'publisher': { '@id': organization['@id'] },
   'about': { '@id': dataset['@id'] },
   'image': image,
@@ -64,8 +68,13 @@ export function useAcademicSeo(page: 'dataset' | 'report') {
 
   useHead({
     meta: [
+      { name: 'author', content: authors.map(author => author.name).join(', ') },
       { name: 'citation_title', content: reportTitle },
-      { name: 'citation_author', content: researchGroup },
+      // Unhead needs the same per-author identity at build time and during hydration.
+      ...authors.map(({ name }, index) => {
+        const key = `report-author-${index}`
+        return { 'name': 'citation_author', 'content': name, key, 'data-hid': key }
+      }),
       { name: 'citation_publication_date', content: publicationDate.replace('-', '/') },
       { name: 'citation_technical_report_institution', content: researchGroup },
       { name: 'citation_language', content: 'en' },

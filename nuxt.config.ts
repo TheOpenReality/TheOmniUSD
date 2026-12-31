@@ -39,7 +39,6 @@ export default defineNuxtConfig({
         defineLink({ rel: 'api-catalog', type: 'application/linkset+json', href: `${baseURL}.well-known/api-catalog` }),
         { rel: 'preload', href: `${baseURL}assets/fonts/inter.woff2`, as: 'font', type: 'font/woff2', crossorigin: 'anonymous' },
       ],
-      meta: [{ name: 'author', content: 'TheOpenReality' }],
     },
   },
 

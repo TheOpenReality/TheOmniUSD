@@ -8,9 +8,11 @@
 <p align="center">
   <a href="https://theopenreality.github.io/TheOmniUSD/">Project page</a> ·
   <a href="https://omniusd.theopenreality.com/">Asset library</a> ·
+  <a href="https://theopenreality.github.io/TheOmniUSD/assets/film/theomniusd-v12.mp4">Watch film (2:31)</a> ·
   <a href="https://theopenreality.github.io/TheOmniUSD/#videos">Demos</a> ·
   <a href="public/report/TheOmniUSD.pdf">Technical report</a> ·
   <a href="https://theopenreality.github.io/TheOmniUSD/assets/TheOmniUSD.pdf">High-resolution PDF</a> ·
+  <a href="https://theopenreality.github.io/TheOmniUSD/#authors">Authors and affiliations</a> ·
   <a href="#citation">BibTeX</a>
 </p>
 
@@ -42,7 +44,11 @@ We collected **5,340 robot demonstrations** across 2,670 layouts with 68 target 
 ```bibtex
 @techreport{theomniusd2026,
   title = {{TheOmniUSD}: A Comprehensive Dataset of Sim-Ready 3D Assets},
-  author = {{TheOpenReality Research}},
+  author = {Yuxuan Cong and Rongmao Yan and Chong Su and Zhuoyue Peng and
+    Yuhu Guo and RenJie Zhou and Zihan Hong and Junjue Liao and
+    Yongyan Xu and Yuhong Mo and Caoliwen Wang and Zhiyang Dou and
+    Runyi Yang and Hanxiao Jiang and Chenghao Qian and Lingdong Kong and
+    Guangming Wang and Olaf Wysocki and Peter Yichen Chen and Fangcheng Zhong},
   institution = {TheOpenReality Research},
   year = {2026},
   month = dec
