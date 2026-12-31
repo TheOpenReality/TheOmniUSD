@@ -59,7 +59,7 @@ const sitePath = useSitePath()
             name="document"
             class="size-17px"
           />
-          Read PDF (4.5 MB)
+          Read PDF (4.6 MB)
         </a>
         <a
           class="group site-link inline-flex gap-5px min-h-40px items-center"

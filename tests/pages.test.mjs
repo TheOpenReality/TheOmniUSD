@@ -124,9 +124,10 @@ test('the report exposes the full abstract, BibTeX and a searchable PDF under 5 
   assert.ok(statSync(join(root, 'report/TheOmniUSD.pdf')).size < 5_000_000)
   const original = await pdfPages('assets/TheOmniUSD.pdf')
   const compact = await pdfPages('report/TheOmniUSD.pdf')
-  // The December 26 PDF predates the website's revised byline.
-  const pdfAuthor = reportFiles.pdf.endsWith('?v=20261226-1') ? 'The Open Reality Research' : researchGroup
-  assert.ok(compact[0].includes(reportTitle) && compact[0].includes(pdfAuthor))
+  assert.ok(compact[0].includes(reportTitle) && compact[0].includes(researchGroup))
+  assert.equal(original.length, 17)
+  assert.match(compact[7], /Open-RUA.*1\/9.*7\/9.*JustRUA.*1\/9.*3\/9/s)
+  assert.match(compact[15], /Open-RUA.*1\/9.*7\/9.*JustRUA.*1\/9.*3\/9/s)
   assert.match(compact.at(-1), /References/)
   assert.deepEqual(compact, original)
 })
@@ -190,6 +191,18 @@ test('Figure 7 publishes the same local rates and official references on the web
       assert.ok(markdown.includes(`| ${label} | ${rates.join('% | ')}% |`))
       for (const rate of rates) assert.ok(charts.includes(`${rate}%`))
     }
+  }
+})
+
+test('the RUA section and agent summaries report the same matched trials', () => {
+  const section = read('index.html').split('id="rua"')[1].split('</section>')[0]
+  assert.match(section, /microwave\.mp4/)
+  assert.match(section, /With own notes/)
+  const rows = [...section.matchAll(/<tr[^>]*>(.*?)<\/tr>/gs)].slice(1)
+  assert.deepEqual(rows.map(row => row[1].replace(/<[^>]*>/g, '').replace(/\s/g, '')), ['Open-RUA1/97/9', 'JustRUA1/93/9'])
+  for (const file of ['index.md', 'llms-full.txt']) {
+    assert.ok(read(file).includes('| Open-RUA | 1/9 | 7/9 |'))
+    assert.ok(read(file).includes('| JustRUA | 1/9 | 3/9 |'))
   }
 })
 

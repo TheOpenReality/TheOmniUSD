@@ -96,33 +96,82 @@ const [stackingIntro, stackingRate, stackingComparison] = bowlStacking.split('**
         </p>
       </div>
     </div>
-    <div class="reverse pair article:mt-59px desk:grid-cols-[1fr_1.4fr]">
+    <div
+      id="rua"
+      class="reverse pair scroll-mt-28px article:mt-59px desk:grid-cols-[1fr_1.28fr]"
+    >
       <figure class="text-center order-2 lt-article:order-0">
         <InlineVideo
-          class="aspect-16/9"
-          path="assets/videos/microwave"
-          label="Open-RUA microwave task with rehearsal"
+          class="aspect-[96/67]"
+          :path="rehearsal.video"
+          label="Open-RUA using its own notes to load and start a drop-down microwave"
+          loop
         />
-        <figcaption class="caption">
-          Open-RUA · Microwave M2, placement 2
+        <figcaption class="caption text-balance">
+          {{ rehearsal.caption }}
+          <span class="text-14px text-muted mt-4px block">{{ rehearsal.task }}</span>
         </figcaption>
       </figure>
       <div>
         <h3 class="subheading">
-          Rehearsing on a different appliance
+          {{ rehearsal.title }}
         </h3>
         <p class="body-copy">
-          We recorded three rehearsals on one microwave. JustRUA and Open-RUA then used these records to
-          operate three other models with fixed policy weights.
+          {{ rehearsal.setup }}
         </p>
-        <p class="body-copy mt-12px">
-          {{ rehearsal }}
+        <table
+          class="text-15px my-16px text-right w-full tabular-nums"
+          aria-label="Successful microwave tasks in nine matched cases per agent"
+        >
+          <thead class="text-14px text-muted">
+            <tr>
+              <th
+                scope="col"
+                class="font-500 pb-6px text-left"
+              >
+                Task success
+              </th>
+              <th
+                scope="col"
+                class="font-500 pb-6px"
+              >
+                Task only
+              </th>
+              <th
+                scope="col"
+                class="font-500 pb-6px"
+              >
+                With own notes
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="row in rehearsal.results"
+              :key="row.agent"
+              class="border-t border-[#dce1ea]"
+            >
+              <th
+                scope="row"
+                class="font-550 py-7px text-left"
+              >
+                {{ row.agent }}
+              </th>
+              <td>{{ row.direct }}</td>
+              <td class="text-accent font-650">
+                {{ row.notes }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="body-copy">
+          {{ rehearsal.finding }}
         </p>
         <a
           class="group text-15px site-link mt-12px inline-block"
           :href="`${report}#page=8`"
         >
-          View the full comparison
+          Results by microwave model
           <ProjectIcon
             name="arrow-up-right"
             class="external-arrow"

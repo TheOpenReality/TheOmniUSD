@@ -1,5 +1,16 @@
 export const trainingSummary = 'We collected 5,340 demonstrations across 2,670 layouts with 68 target assets. These two examples were part of the training set.'
-export const rehearsal = 'Each agent completed 6 of 9 trials with rehearsal, up from 3 of 9. The task required pressing Start with the sweet potato stable within 30 mm of the turntable center.'
+export const rehearsal = {
+  title: 'Can agents reuse their own notes?',
+  setup: 'After three practice runs on one TheOmniUSD microwave, each agent wrote its own notes. We tested three sweet potato placements on each of three new models, with and without those notes. We made no weight updates.',
+  task: 'The agent had to load and start the microwave with the sweet potato resting within 30 mm of the tray center.',
+  results: [
+    { agent: 'Open-RUA', direct: '1/9', notes: '7/9' },
+    { agent: 'JustRUA', direct: '1/9', notes: '3/9' },
+  ],
+  finding: 'Open-RUA completed two more trials on each model. JustRUA gained two successes, both on the model that shared the practice oven’s drop-down door design.',
+  video: 'assets/videos/microwave',
+  caption: 'Open-RUA with notes · Drop-down door, placement 2 · 1–8× replay',
+}
 
 interface PolicyPlot {
   policy: string
