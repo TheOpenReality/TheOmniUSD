@@ -139,7 +139,7 @@ test('bylines, Markdown and citation list the same authors in publication order'
   for (const { file, markdown } of pages) {
     const html = read(file)
     const byline = html.split('aria-label="Report authors"')[1].split('</ol>')[0]
-    const actual = [...byline.matchAll(/<span>([^<]+)<\/span><sup[^>]*>([0-9,]+)<\/sup>/g)]
+    const actual = [...byline.matchAll(/<span\b[^>]*>([^<]+)<\/span><sup[^>]*>([0-9,]+)<\/sup>/g)]
     assert.deepEqual(actual.map(m => [m[1], m[2]]), authors.map(a => [a.name, a.affiliations.join(',')]))
     const text = read(markdown)
     for (const institution of institutions) {
@@ -148,6 +148,33 @@ test('bylines, Markdown and citation list the same authors in publication order'
     }
     for (const name of names)
       assert.ok(text.includes(name), name)
+  }
+})
+
+test('each affiliation pairs the report mark with the matching full name', () => {
+  for (const { file } of pages) {
+    const list = read(file).split('aria-label="Institutions"')[1].split('</ol>')[0]
+    const rows = list.match(/<li\b[^>]*>.*?<\/li>/gs)
+    assert.equal(rows.length, institutions.length)
+    for (const [i, name] of institutions.entries()) {
+      const mark = `assets/affiliations/${String(i + 1).padStart(2, '0')}.png`
+      checkFile(mark)
+      assert.ok(rows[i].includes(`src="${base}${mark}"`), name)
+      assert.ok(rows[i].includes(`>${name}</span>`), name)
+    }
+  }
+})
+
+test('the affiliation strip links all report institutions to Authors before the abstract', () => {
+  const html = read('index.html')
+  const strip = html.match(/<nav[^>]+aria-label="Author affiliations"[^>]*>(.*?)<\/nav>/s)
+  assert.ok(strip && strip.index > html.indexOf('</header>') && strip.index < html.indexOf('id="abstract"'))
+  const links = strip[1].match(/<a\b[^>]*>.*?<\/a>/gs)
+  assert.equal(links.length, institutions.length)
+  for (const [i, name] of institutions.entries()) {
+    assert.ok(links[i].includes('href="#authors"'))
+    assert.ok(links[i].includes(`aria-label="Show authors from ${name}"`))
+    assert.ok(links[i].includes(`src="${base}assets/affiliations/${String(i + 1).padStart(2, '0')}.png"`))
   }
 })
 

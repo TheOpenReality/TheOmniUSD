@@ -65,6 +65,10 @@ export const institutions = [
   'University of Galway',
 ]
 
+export function institutionMark(id: number) {
+  return `assets/affiliations/${String(id).padStart(2, '0')}.png`
+}
+
 export const abstract = [
   'TheOmniUSD is a library of editable 3D assets for physics simulation. Our modeling plan covers 100,000 structural variants across 15,072 object types and 10 top-level categories. These include household appliances, furniture, consumer electronics, industrial machinery, vehicles, and scientific instruments.',
   'Each OpenUSD model describes how its parts fit together, which parts can move, and how far they can travel. We build the geometry, materials, collision shapes, and joints from a written specification and test the intended interactions in simulation. The report describes how we use these assets to collect robot demonstrations, animate individual parts in response to player input, and inspect assemblies for industrial design and CAD.',

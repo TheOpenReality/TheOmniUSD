@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { shallowRef, useTemplateRef } from 'vue'
 import {
-  ApplicationVideos, ArticulatedAssets, LazyFilmPlayer, LazyImageViewer, MaterialEditor, NuxtLink,
+  AffiliationStrip, ApplicationVideos, ArticulatedAssets, LazyFilmPlayer, LazyImageViewer, MaterialEditor, NuxtLink,
   ProjectAuthors, ProjectCitation, ProjectFigure, ProjectHeader, ProjectIcon, SceneGallery, SimulationLearning,
 } from '#components'
 import { useAcademicSeo } from '~/composables/academicSeo'
@@ -13,6 +13,7 @@ useAcademicSeo('dataset')
 useScrollReveal(useTemplateRef('content'))
 
 const media = shallowRef<Film | ProjectImage>()
+const authorList = useTemplateRef('authorList')
 </script>
 
 <template>
@@ -25,10 +26,11 @@ const media = shallowRef<Film | ProjectImage>()
       ref="content"
       class="site-width"
     >
+      <AffiliationStrip @select="authorList?.highlight($event)" />
       <section
         id="abstract"
         data-reveal
-        class="prose mt-52px scroll-mt-28px"
+        class="prose mt-38px scroll-mt-28px lt-article:mt-30px"
       >
         <h2 class="section-title">
           <NuxtLink
@@ -81,7 +83,10 @@ const media = shallowRef<Film | ProjectImage>()
         <h2 class="section-title">
           Authors
         </h2>
-        <ProjectAuthors />
+        <ProjectAuthors
+          ref="authorList"
+          expanded
+        />
       </section>
       <ProjectCitation data-reveal />
     </main>
