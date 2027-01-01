@@ -3,6 +3,7 @@ export const subtitle = 'A Comprehensive Dataset of Sim-Ready 3D Assets'
 export const researchGroup = 'TheOpenReality Research'
 export const appDescription = `${researchGroup} presents articulated OpenUSD assets for robot learning, animation and industrial design.`
 export const libraryUrl = 'https://omniusd.theopenreality.com/'
+export const repositoryUrl = 'https://github.com/TheOpenReality/TheOmniUSD'
 export const physicalIntelligenceUrl = 'https://github.com/TheOpenReality/omniusd-physical-intelligence'
 export const pluginUrl = 'https://github.com/TheOpenReality/omniusd-plugins'
 export const pluginInstallUrl = `${libraryUrl}get-started.md`
@@ -13,8 +14,8 @@ export const reportTitle = `${appName}: ${subtitle}`
 export const reportDescription = `${researchGroup} published this report on designing, simulating, and evaluating articulated OpenUSD assets for robotics, animation, and CAD.`
 export const reportUrl = `${projectUrl}report/`
 export const reportPdf = `${reportUrl}TheOmniUSD.pdf`
-const reportRevision = '20261231-5'
-export const reportPdfSize = '3.9 MB'
+const reportRevision = '20270101-1'
+export const reportPdfSize = '4.0 MB'
 export const reportFiles = {
   pdf: `report/TheOmniUSD.pdf?v=${reportRevision}`,
   original: `assets/TheOmniUSD.pdf?v=${reportRevision}`,
@@ -31,7 +32,7 @@ export const publicationLabel = `${month} ${year}`
 export const authors = [
   { name: 'Yuxuan Cong', affiliations: [2] },
   { name: 'Rongmao Yan', affiliations: [1] },
-  { name: 'Chong Su', affiliations: [1] },
+  { name: 'Chong Su', affiliations: [] },
   { name: 'Zhuoyue Peng', affiliations: [1] },
   { name: 'Yuhu Guo', affiliations: [3] },
   { name: 'RenJie Zhou', affiliations: [2] },

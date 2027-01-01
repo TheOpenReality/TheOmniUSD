@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { shallowRef, useTemplateRef } from 'vue'
 import {
-  AffiliationStrip, ApplicationVideos, ArticulatedAssets, LazyFilmPlayer, LazyImageViewer, MaterialEditor, NuxtLink,
-  ProjectAuthors, ProjectCitation, ProjectFigure, ProjectHeader, ProjectIcon, SceneGallery, SimulationLearning,
+  ApplicationVideos, ArticulatedAssets, LazyFilmPlayer, LazyImageViewer, MaterialEditor, NuxtLink,
+  ProjectCitation, ProjectFigure, ProjectHeader, ProjectIcon, SceneGallery, SimulationLearning,
 } from '#components'
 import { useAcademicSeo } from '~/composables/academicSeo'
 import { useScrollReveal } from '~/composables/scrollReveal'
@@ -13,7 +13,6 @@ useAcademicSeo('dataset')
 useScrollReveal(useTemplateRef('content'))
 
 const media = shallowRef<Film | ProjectImage>()
-const authorList = useTemplateRef('authorList')
 </script>
 
 <template>
@@ -26,7 +25,6 @@ const authorList = useTemplateRef('authorList')
       ref="content"
       class="site-width"
     >
-      <AffiliationStrip @select="authorList?.highlight($event)" />
       <section
         id="abstract"
         data-reveal
@@ -75,19 +73,6 @@ const authorList = useTemplateRef('authorList')
         data-reveal
         @enlarge="media = $event"
       />
-      <section
-        id="authors"
-        data-reveal
-        class="prose report-section text-center"
-      >
-        <h2 class="section-title">
-          Authors
-        </h2>
-        <ProjectAuthors
-          ref="authorList"
-          expanded
-        />
-      </section>
       <ProjectCitation data-reveal />
     </main>
     <footer class="text-14px text-muted site-width mb-30px mt-44px text-center flex flex-wrap gap-x-22px gap-y-8px items-center justify-center lt-article:(mt-30px flex-col)">

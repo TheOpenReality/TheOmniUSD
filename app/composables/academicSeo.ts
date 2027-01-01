@@ -42,7 +42,11 @@ const article = {
   'author': authors.map(({ name, affiliations }) => ({
     '@type': 'Person',
     'name': name,
-    'affiliation': affiliations.map(id => ({ '@type': 'Organization', 'name': institutions[id - 1] })),
+    ...(affiliations.length
+      ? {
+          affiliation: affiliations.map(id => ({ '@type': 'Organization', 'name': institutions[id - 1] })),
+        }
+      : {}),
   })),
   'publisher': { '@id': organization['@id'] },
   'about': { '@id': dataset['@id'] },

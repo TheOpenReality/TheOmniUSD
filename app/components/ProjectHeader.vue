@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { noop, useCycleList, useElementVisibility, useMediaQuery, useMounted } from '@vueuse/core'
 import { computed, type Directive, shallowRef, useTemplateRef, watch, watchEffect } from 'vue'
-import { PreviewPiano, ProjectFilm, ProjectIcon } from '#components'
+import { PreviewPiano, ProjectAuthors, ProjectFilm, ProjectIcon } from '#components'
 import { useMediaPreferences } from '~/composables/media'
 import { useSitePath } from '~/composables/sitePath'
 import { type Film, films, previews, projectFilm } from '#shared/films'
-import { libraryUrl, physicalIntelligenceUrl, reportFiles, researchGroup, subtitle } from '#shared/project'
+import { libraryUrl, pluginUrl, reportFiles, repositoryUrl, researchGroup, subtitle } from '#shared/project'
 
 const props = defineProps<{ dialogOpen: boolean }>()
 const emit = defineEmits<{ play: [film: Film] }>()
@@ -133,26 +133,64 @@ function onSwipe(event: TouchEvent) {
     </div>
     <div
       id="teaser"
-      class="pb-32px pt-[calc(var(--head)+1.8vh)] text-center flex flex-col [--hero-width:min(89vw,clamp(680px,144vh,1520px))] items-center relative overflow-hidden isolate bg-spotlight lt-wide:(pb-8px pt-[calc(var(--head)+4svh)] [--hero-width:94vw]) media-laptop:(pb-19px pt-[calc(var(--head)+1vh)]) media-short:(pb-12px pt-[calc(var(--head)+1vh)]) media-compact:pt-[calc(var(--head)+1.5svh)]!"
+      class="pb-32px pt-[calc(var(--head)+1.8vh)] text-center flex flex-col [--hero-width:min(89vw,clamp(680px,144vh,1520px))] items-center relative overflow-hidden isolate bg-spotlight lt-wide:(pb-8px pt-[calc(var(--head)+1.2svh)] [--hero-width:94vw]) media-laptop:(pb-19px pt-[calc(var(--head)+1vh)]) media-short:(pb-12px pt-[calc(var(--head)+1vh)]) media-compact:pt-[calc(var(--head)+1.5svh)]!"
     >
       <div
         aria-hidden="true"
         class="pointer-events-none [background:radial-gradient(ellipse_48%_35%_at_50%_65%,#dce7fc,transparent)] [transition:transform_.75s_cubic-bezier(.2,.8,.2,1)] inset-0 absolute -z-1"
         :style="{ transform: `translateX(${lightOffset}%)` }"
       />
-      <div class="gallery-intro">
-        <h1 class="text-[clamp(75px,min(7.9vw,12.5vh),134px)] leading-[1.08] tracking-[-.073em] font-720 pr-.07em animate-rise lt-wide:text-13.5vw media-short:text-[min(7.1vw,11.85vh)]">
+      <div class="gallery-intro w-[min(1080px,92vw)]">
+        <h1 class="text-[clamp(68px,min(6.8vw,10vh),105px)] leading-[1.08] tracking-[-.073em] font-720 pr-.07em animate-rise lt-wide:text-13.5vw media-short:text-[min(7.1vw,10.6vh)]">
           The<span
             class="text-transparent animate-shine bg-clip-text title-gradient"
             :class="{ 'animate-paused': !active }"
           >Omni</span>USD
         </h1>
         <p
-          class="text-[clamp(19px,min(2.15vw,3.6vh),34px)] leading-[1.25] tracking-[-.037em] font-450 mx-auto mb-[min(2.7vh,25px)] mt-11px animate-rise animate-delay-75 lt-wide:(text-[clamp(17px,4.8vw,26px)] leading-[1.32] mb-19px mt-12px w-83% text-balance) media-short:(text-[max(17px,min(2.45vw,3.35vh))] mb-[max(12px,1.8vh)] mt-6px) media-laptop:(mb-2vh mt-9px)"
+          class="text-[clamp(19px,min(2.05vw,3.2vh),29px)] leading-[1.25] tracking-[-.037em] font-450 mx-auto mb-[min(2.7vh,25px)] mt-11px animate-rise animate-delay-75 lt-wide:(text-[clamp(17px,4.8vw,26px)] leading-[1.32] mb-19px mt-12px w-83% text-balance) media-short:(text-[max(17px,min(2.45vw,3.35vh))] mb-[max(12px,1.8vh)] mt-6px) media-laptop:(mb-2vh mt-9px)"
         >
           {{ subtitle }}
         </p>
-        <div class="px-16px flex flex-wrap gap-12px items-center justify-center animate-rise animate-delay-150 lt-tiny:px-8px lt-article:gap-8px">
+        <ProjectAuthors />
+        <nav
+          aria-label="Project links"
+          class="project-links"
+        >
+          <a
+            :href="repositoryUrl"
+            class="repo-link group"
+            target="_blank"
+            rel="noopener"
+            aria-label="TheOmniUSD on GitHub"
+          >
+            <ProjectIcon
+              name="code"
+              class="size-18px"
+            />
+            TheOmniUSD
+            <ProjectIcon
+              name="arrow-up-right"
+              class="external-arrow"
+            />
+          </a>
+          <a
+            :href="pluginUrl"
+            class="repo-link group"
+            target="_blank"
+            rel="noopener"
+            aria-label="Agent Plugin on GitHub"
+          >
+            <ProjectIcon
+              name="plug"
+              class="size-18px"
+            />
+            Agent Plugin
+            <ProjectIcon
+              name="arrow-up-right"
+              class="external-arrow"
+            />
+          </a>
           <a
             :href="sitePath(reportFiles.original)"
             target="_blank"
@@ -184,35 +222,7 @@ function onSwipe(event: TouchEvent) {
             Watch film
             <span class="text-12px tracking-normal font-500 opacity-85 tabular-nums lt-tiny:hidden">{{ projectFilm.duration }}</span>
           </a>
-          <div class="flex gap-12px items-center lt-article:gap-8px">
-            <a
-              :href="physicalIntelligenceUrl"
-              target="_blank"
-              rel="noopener"
-              class="group primary-action media-short:min-h-42px lt-article:(text-13px! px-14px! gap-6px!) lt-tiny:px-11px!"
-            >
-              <ProjectIcon
-                class="size-17px"
-                name="code"
-              />
-              Physical Intelligence Code
-              <ProjectIcon
-                class="ml-3px external-arrow lt-article:ml-0 lt-tiny:hidden"
-                name="arrow-up-right"
-              />
-            </a>
-            <a
-              href="#authors"
-              class="group text-14px hero-link font-550 ml-9px lt-article:(text-13px ml-3px)"
-            >
-              Authors
-              <ProjectIcon
-                name="arrow-down"
-                class="size-15px transition-transform motion-safe:group-hover:translate-y-2px"
-              />
-            </a>
-          </div>
-        </div>
+        </nav>
       </div>
       <div
         id="piano"
@@ -311,6 +321,39 @@ function onSwipe(event: TouchEvent) {
 </template>
 
 <style scoped>
+.project-links {
+  margin: 22px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.repo-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #15223c;
+  background: white;
+  border: 1px solid #ced9e8;
+  border-radius: 32px;
+  min-height: 46px;
+  padding: 0 18px;
+  font-weight: 560;
+  font-size: 14px;
+  box-shadow: 0 2px 4px #1b34560b;
+  transition: color .16s, border-color .16s;
+}
+.repo-link:hover { border-color: #7ba9ed; color: #145ac2; }
+@media (max-width: 830px) {
+  .project-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; max-width: 430px; margin-top: 18px; }
+  .project-links a { min-height: 44px; padding-inline: 6px !important; font-size: 13px; gap: 6px; }
+}
+@media (max-width: 360px) {
+  .project-links a { font-size: 12px; gap: 4px; }
+}
+
 .watch-film {
   background: linear-gradient(115deg, #2549c9, #1d65da);
   box-shadow: 0 2px 5px #164abc29;

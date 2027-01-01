@@ -1,24 +1,10 @@
 <script setup lang="ts">
-import { shallowRef, useTemplateRef } from 'vue'
-import { ProjectIcon } from '#components'
-import { authors, institutionMark, institutions } from '#shared/project'
+import { shallowRef } from 'vue'
 import { useSitePath } from '~/composables/sitePath'
+import { authors, institutionMark, institutions } from '#shared/project'
 
-defineProps<{ expanded?: boolean }>()
 const sitePath = useSitePath()
 const selection = shallowRef<number>()
-const details = useTemplateRef('details')
-
-function highlight(id: number) {
-  if (details.value) details.value.open = true
-  selection.value = id
-}
-
-function clearOnClose() {
-  if (!details.value?.open) selection.value = undefined
-}
-
-defineExpose({ highlight })
 
 function toggleInstitution(id: number) {
   selection.value = selection.value === id ? undefined : id
@@ -26,107 +12,142 @@ function toggleInstitution(id: number) {
 </script>
 
 <template>
-  <div class="byline">
+  <div
+    id="authors"
+    class="byline"
+    role="group"
+    aria-label="Authors and affiliations"
+  >
     <ol
-      class="text-16px leading-[1.95] text-balance lt-article:text-14px"
+      class="people"
       aria-label="Report authors"
     >
       <li
         v-for="{ name, affiliations } in authors"
         :key="name"
-        class="mx-7px inline-block whitespace-nowrap lt-article:mx-5px"
-        :title="affiliations.map(id => institutions[id - 1]).join(', ')"
+        :title="affiliations.length ? affiliations.map(id => institutions[id - 1]).join(', ') : undefined"
+        :class="{ selected: selection && affiliations.includes(selection) }"
       >
-        <span :class="{ selected: selection && affiliations.includes(selection) }">{{ name }}</span><sup class="text-[.68em] text-link tracking-normal font-550 ml-2px">{{ affiliations.join(',') }}</sup>
+        <span>{{ name }}</span><sup v-if="affiliations.length">{{ affiliations.join(',') }}</sup>
       </li>
     </ol>
-    <details
-      ref="details"
-      class="group mt-14px"
-      :open="expanded"
-      @toggle="clearOnClose"
+    <ol
+      class="institution-list"
+      aria-label="Institutions"
     >
-      <summary class="text-14px site-link font-520 mx-auto list-none flex gap-5px min-h-40px w-fit cursor-pointer items-center [&::-webkit-details-marker]:hidden">
-        Affiliations
-        <ProjectIcon
-          name="chevron-right"
-          class="size-15px rotate-90 transition-transform group-open:rotate-270"
-        />
-      </summary>
-      <ol
-        class="institution-list"
-        aria-label="Institutions"
+      <li
+        v-for="(institution, index) in institutions"
+        :key="institution"
+        class="institution"
       >
-        <li
-          v-for="(institution, index) in institutions"
-          :key="institution"
-          class="institution"
+        <button
+          type="button"
+          :aria-pressed="selection === index + 1"
+          :title="'Highlight authors from ' + institution"
+          @click="toggleInstitution(index + 1)"
         >
-          <button
-            type="button"
-            :aria-pressed="selection === index + 1"
-            :title="'Highlight authors from ' + institution"
-            @click="toggleInstitution(index + 1)"
+          <span class="number">{{ index + 1 }}</span>
+          <img
+            :src="sitePath(institutionMark(index + 1))"
+            width="42"
+            height="25"
+            alt=""
           >
-            <span class="text-link font-550 text-right tabular-nums">{{ index + 1 }}</span>
-            <img
-              :src="sitePath(institutionMark(index + 1))"
-              width="54"
-              height="30"
-              alt=""
-              loading="lazy"
-            >
-            <span>{{ institution }}</span>
-          </button>
-        </li>
-      </ol>
-    </details>
+          <span>{{ institution }}</span>
+        </button>
+      </li>
+    </ol>
   </div>
 </template>
 
 <style scoped>
-.byline { container-type: inline-size; }
-.selected {
-  background: #e2efff;
-  color: #12469c;
+.byline {
+  width: 100%;
+  margin: 0 auto;
+  scroll-margin-top: 32px;
+  container-type: inline-size;
+}
+.people {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 19px;
+  font-size: 16px;
+  line-height: 1.36;
+  letter-spacing: -.021em;
+  color: #202a3b;
+  font-weight: 480;
+}
+.people li {
+  white-space: nowrap;
   border-radius: 4px;
-  box-shadow: 0 0 0 3px #e2efff;
+}
+.people sup {
+  font-size: .68em;
+  margin-left: 2px;
+}
+.people sup, .number { color: #145ac2; font-weight: 550; }
+.selected {
+  background: #e0edff;
+  color: #12469c;
+  box-shadow: 0 0 0 3px #e0edff;
 }
 .institution-list {
+  margin: 19px auto 0;
+  border-block: 1px solid #dfe6f1;
+  padding-block: 9px;
   display: grid;
-  grid-template-rows: repeat(6, auto);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-flow: column;
-  column-gap: 32px;
-  margin-top: 11px;
-}
-.institution {
-  border-top: 1px solid #e8edf3;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 10px;
 }
 .institution button {
   display: grid;
-  grid-template-columns: 18px 54px auto;
-  gap: 12px;
+  grid-template-columns: 16px 42px 1fr;
   align-items: center;
+  gap: 8px;
   width: 100%;
-  min-height: 55px;
-  padding: 8px 6px;
-  color: #344052;
-  font-size: 14px;
-  letter-spacing: -.01em;
+  height: 100%;
+  min-height: 39px;
+  padding: 4px 5px;
   text-align: left;
-  line-height: 1.35;
+  border-radius: 8px;
   cursor: pointer;
+  color: #354358;
+  font-size: 13px;
+  letter-spacing: -.012em;
+  line-height: 1.21;
+  text-wrap: pretty;
+}
+.number {
+  text-align: right;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
 }
 .institution img {
-  width: 54px;
-  height: 30px;
+  width: 100%;
+  height: 25px;
   object-fit: contain;
 }
-.institution button:hover { background: #f6f9fd; }
-.institution button[aria-pressed="true"] { background: #eaf3ff; color: #12469c; }
-@container (width < 742px) {
-  .institution-list { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
-  .institution button { min-height: 49px; padding: 7px 4px; gap: 8px; }
+.institution button:hover { background: #f1f6ff; }
+.institution button[aria-pressed="true"] { background: #e2efff; color: #12469c; }
+@container (width < 934px) {
+  .people { font-size: 15px; gap: 5px 14px; }
+  .institution-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (width < 691px) {
+  .people { font-size: 14px; gap: 6px 12px; }
+  .institution-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6px; margin-top: 16px; }
+  .institution button { font-size: 12px; min-height: 42px; padding: 4px 2px; gap: 6px; grid-template-columns: 13px 33px 1fr; }
+  .institution img { height: 22px; }
+}
+@container (width < 435px) {
+  .people { font-size: 13px; gap: 6px 10px; }
+  .institution button { font-size: 11.5px; grid-template-columns: 13px 29px 1fr; gap: 4px; padding-inline: 0; }
+  .institution img { height: 20px; }
+  .number { font-size: 10px; }
+}
+@container (width < 322px) {
+  .institution button { font-size: 11px; grid-template-columns: 12px 24px 1fr; }
 }
 </style>

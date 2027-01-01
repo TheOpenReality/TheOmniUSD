@@ -36,10 +36,7 @@ const sitePath = useSitePath()
       <h1 class="text-36px text-heading leading-[1.15] tracking-[-.045em] font-670 text-balance lt-article:text-25px">
         {{ reportTitle }}
       </h1>
-      <ProjectAuthors
-        id="authors"
-        class="mx--7px mt-17px scroll-mt-28px lt-article:mx--5px [&_summary]:mx-7px! lt-article:[&_summary]:mx-5px!"
-      />
+      <ProjectAuthors class="mb-16px! mt-22px!" />
       <p class="text-14px text-muted mt-5px">
         Published by <span class="font-550 whitespace-nowrap">{{ researchGroup }}</span> <span class="lt-article:hidden">· </span><time
           :datetime="publicationDate"

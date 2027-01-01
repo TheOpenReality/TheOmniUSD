@@ -3,7 +3,7 @@ import { filmGroups, filmTitle, projectFilm } from '#shared/films'
 import { collection, details, galleries, type ProjectImage } from '#shared/images'
 import {
   abstract, appDescription, appName, authors, bibtexUrl, citation, institutions, libraryUrl, materialEditing, physicalIntelligenceUrl, pluginInstallUrl, pluginUrl,
-  projectUrl, publicationLabel, reportDescription, reportFiles, reportPdf, reportPdfSize, reportTitle, reportUrl, researchGroup, subtitle,
+  projectUrl, publicationLabel, reportDescription, reportFiles, reportPdf, reportPdfSize, reportTitle, reportUrl, repositoryUrl, researchGroup, subtitle,
 } from '#shared/project'
 import { bowlStacking, figureNote, policyPlots, rehearsal, trainingSummary } from '#shared/research'
 
@@ -15,15 +15,14 @@ const byline = [
 
 const resources = [
   `- [Interactive project page](${projectUrl})`,
+  `- [TheOmniUSD on GitHub](${repositoryUrl})`,
+  `- [Agent Plugin on GitHub](${pluginUrl})`,
   `- [Asset library](${libraryUrl})`,
   `- [Plugin installation guide](${pluginInstallUrl})`,
-  `- [Plugin repository](${pluginUrl})`,
-  `- [Physical Intelligence code](${physicalIntelligenceUrl})`,
   `- [Report and abstract](${reportUrl})`,
   `- [Technical report (PDF, ${reportPdfSize})](${reportPdf})`,
   `- [High-resolution report (PDF, 51 MB)](${projectUrl}${reportFiles.original})`,
   `- [BibTeX](${bibtexUrl})`,
-  '- [Project repository](https://github.com/TheOpenReality/TheOmniUSD)',
 ].join('\n')
 
 const demonstrations = filmGroups.map(group => [
@@ -61,6 +60,9 @@ const pages = [
     markdown: [
       `# ${appName}`,
       `> ${subtitle}`,
+      '## Authors and affiliations',
+      byline,
+      '## Abstract',
       ...abstract,
       resources,
       `[Watch the project film (${projectFilm.duration})](${projectUrl}${projectFilm.video}) · [Chinese subtitles](${projectUrl}${projectFilm.subtitles})`,
@@ -80,6 +82,7 @@ const pages = [
       results,
       `**Figure 7.** ${figureNote}`,
       bowlStacking,
+      `[Physical Intelligence on GitHub](${physicalIntelligenceUrl})`,
       `[Training and evaluation details](${reportPdf}#page=7)`,
       `### ${rehearsal.title}`,
       rehearsal.setup,
@@ -93,8 +96,6 @@ const pages = [
       `[${rehearsal.caption}](${projectUrl}${rehearsal.video}.mp4) · [Results by microwave model](${reportPdf}#page=8)`,
       '## Scene composition',
       ...galleries.map(group => `### ${group.name}\n\n${images(group.images)}`),
-      '## Authors and affiliations',
-      byline,
     ].join('\n\n'),
   },
   {
@@ -105,11 +106,12 @@ const pages = [
     markdown: [
       `# ${reportTitle}`,
       `Technical report published by ${researchGroup} · ${publicationLabel}`,
+      '## Authors and affiliations',
+      byline,
       '## Abstract',
       ...abstract,
       resources,
-      '## Authors and affiliations',
-      byline,
+      `[Physical Intelligence on GitHub](${physicalIntelligenceUrl})`,
       '## Citation',
       ['```bibtex', citation, '```'].join('\n'),
     ].join('\n\n'),

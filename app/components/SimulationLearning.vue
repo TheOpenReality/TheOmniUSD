@@ -99,7 +99,7 @@ const [stackingIntro, stackingRate, stackingComparison] = bowlStacking.split('**
             target="_blank"
             rel="noopener"
           >
-            Experiment code on GitHub
+            Physical Intelligence on GitHub
             <ProjectIcon
               name="arrow-up-right"
               class="external-arrow"

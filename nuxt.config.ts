@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { defineLink } from 'unhead'
 import { pwa } from './app/config/pwa'
-import { appDescription, appName, bibtexUrl, libraryUrl, physicalIntelligenceUrl, pluginInstallUrl, pluginUrl, projectUrl, reportFiles, reportPdf, reportUrl } from './shared/project'
+import { appDescription, appName, bibtexUrl, libraryUrl, physicalIntelligenceUrl, pluginInstallUrl, pluginUrl, projectUrl, reportFiles, reportPdf, reportUrl, repositoryUrl } from './shared/project'
 
 const site = new URL(projectUrl)
 const baseURL = process.env.NUXT_APP_BASE_URL || site.pathname
@@ -115,12 +115,13 @@ export default defineNuxtConfig({
       {
         title: 'Resources',
         links: [
+          { title: 'TheOmniUSD on GitHub', href: repositoryUrl },
+          { title: 'Agent Plugin on GitHub', href: pluginUrl },
           { title: 'Asset library', href: libraryUrl },
           { title: 'Plugin installation guide', href: pluginInstallUrl },
-          { title: 'Plugin repository', href: pluginUrl },
-          { title: 'Physical Intelligence code', href: physicalIntelligenceUrl },
           { title: 'Technical report (PDF)', href: reportPdf },
           { title: 'BibTeX', href: bibtexUrl },
+          { title: 'Physical Intelligence code', href: physicalIntelligenceUrl },
         ],
       },
     ],

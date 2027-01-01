@@ -97,6 +97,11 @@ test('scholarly metadata, canonical URLs and sitemap agree before hydration', ()
     for (const [index, author] of authors.entries()) {
       const person = article.author[index]
       assert.equal(person['@type'], 'Person')
+      if (author.name === 'Chong Su') {
+        assert.equal(Object.hasOwn(person, 'affiliation'), false)
+        assert.deepEqual(author.affiliations, [])
+        continue
+      }
       const affiliations = [person.affiliation].flat().map(affiliation => affiliation.name)
       assert.deepEqual(affiliations, author.affiliations.map(id => institutions[id - 1]))
     }
@@ -139,9 +144,11 @@ test('bylines, Markdown and citation list the same authors in publication order'
   for (const { file, markdown } of pages) {
     const html = read(file)
     const byline = html.split('aria-label="Report authors"')[1].split('</ol>')[0]
-    const actual = [...byline.matchAll(/<span\b[^>]*>([^<]+)<\/span><sup[^>]*>([0-9,]+)<\/sup>/g)]
-    assert.deepEqual(actual.map(m => [m[1], m[2]]), authors.map(a => [a.name, a.affiliations.join(',')]))
+    const actual = [...byline.matchAll(/<li\b[^>]*><span\b[^>]*>([^<]+)<\/span>(?:<sup[^>]*>([0-9,]+)<\/sup>|<!--[^>]*-->)?<\/li>/g)]
+    assert.deepEqual(actual.map(m => [m[1], m[2] ?? '']), authors.map(a => [a.name, a.affiliations.join(',')]))
+    assert.ok(!actual[2][0].includes('<sup') && !actual[2][0].includes('title='))
     const text = read(markdown)
+    assert.match(text, /\| Chong Su \| *\|/)
     for (const institution of institutions) {
       assert.ok(html.includes(institution), institution)
       assert.ok(text.includes(institution), institution)
@@ -165,17 +172,23 @@ test('each affiliation pairs the report mark with the matching full name', () =>
   }
 })
 
-test('the affiliation strip links all report institutions to Authors before the abstract', () => {
+test('the top byline includes the institution marks and only the two main repositories', () => {
   const html = read('index.html')
-  const strip = html.match(/<nav[^>]+aria-label="Author affiliations"[^>]*>(.*?)<\/nav>/s)
-  assert.ok(strip && strip.index > html.indexOf('</header>') && strip.index < html.indexOf('id="abstract"'))
-  const links = strip[1].match(/<a\b[^>]*>.*?<\/a>/gs)
-  assert.equal(links.length, institutions.length)
-  for (const [i, name] of institutions.entries()) {
-    assert.ok(links[i].includes('href="#authors"'))
-    assert.ok(links[i].includes(`aria-label="Show authors from ${name}"`))
-    assert.ok(links[i].includes(`src="${base}assets/affiliations/${String(i + 1).padStart(2, '0')}.png"`))
+  const header = html.split('</header>')[0]
+  const learning = html.split('id="learning"')[1].split('</section>')[0]
+  assert.equal((html.match(/id="authors"/g) ?? []).length, 1)
+  const start = header.indexOf('id="authors"')
+  const list = header.indexOf('aria-label="Institutions"')
+  assert.ok(start > header.indexOf('<h1') && list > start && list < header.indexOf('id="piano"'))
+  assert.equal((html.match(/assets\/affiliations\/\d+\.png/g) ?? []).length, institutions.length)
+  for (const repo of ['TheOmniUSD', 'omniusd-plugins']) {
+    const url = `https://github.com/TheOpenReality/${repo}`
+    assert.ok(header.includes(`href="${url}"`))
+    assert.ok(read('index.md').includes(`](${url})`))
   }
+  const physical = 'https://github.com/TheOpenReality/omniusd-physical-intelligence'
+  assert.ok(!header.includes(physical) && learning.includes(`href="${physical}"`))
+  assert.ok(read('index.md').includes(`](${physical})`))
 })
 
 test('highlighting preserves the exact BibTeX text on both pages', () => {
