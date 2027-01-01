@@ -10,7 +10,7 @@
   <a href="https://omniusd.theopenreality.com/">Asset library</a> ·
   <a href="https://theopenreality.github.io/TheOmniUSD/assets/film/theomniusd-v12.mp4">Watch film (2:31)</a> ·
   <a href="https://theopenreality.github.io/TheOmniUSD/#videos">Demos</a> ·
-  <a href="https://github.com/TheOpenReality/omniusd-physical-intelligence-">Physical Intelligence code</a> ·
+  <a href="https://github.com/TheOpenReality/omniusd-physical-intelligence">Physical Intelligence Code</a> ·
   <a href="public/report/TheOmniUSD.pdf">Technical report</a> ·
   <a href="https://theopenreality.github.io/TheOmniUSD/assets/TheOmniUSD.pdf">High-resolution PDF</a> ·
   <a href="https://theopenreality.github.io/TheOmniUSD/#authors">Authors and affiliations</a> ·
@@ -38,7 +38,7 @@ Our modeling plan covers **100,000 structural variants** across **15,072 object 
 
 We collected **5,340 robot demonstrations** across 2,670 layouts with 68 target assets. In our RoboDojo evaluation, π<sub>0.5</sub> succeeded in **84 of 450** pickup trials when we added these demonstrations to training, up from **37 of 450** with RoboDojo alone.
 
-[View training examples and evaluation results](https://theopenreality.github.io/TheOmniUSD/#learning) · [Data collection, training and evaluation code](https://github.com/TheOpenReality/omniusd-physical-intelligence-)
+[View training examples and evaluation results](https://theopenreality.github.io/TheOmniUSD/#learning) · [Data collection, training and evaluation code](https://github.com/TheOpenReality/omniusd-physical-intelligence)
 
 ## Citation
 

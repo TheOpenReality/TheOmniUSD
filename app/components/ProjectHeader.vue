@@ -5,7 +5,7 @@ import { PreviewPiano, ProjectFilm, ProjectIcon } from '#components'
 import { useMediaPreferences } from '~/composables/media'
 import { useSitePath } from '~/composables/sitePath'
 import { type Film, films, previews, projectFilm } from '#shared/films'
-import { libraryUrl, reportFiles, researchGroup, subtitle } from '#shared/project'
+import { libraryUrl, physicalIntelligenceUrl, reportFiles, researchGroup, subtitle } from '#shared/project'
 
 const props = defineProps<{ dialogOpen: boolean }>()
 const emit = defineEmits<{ play: [film: Film] }>()
@@ -152,7 +152,7 @@ function onSwipe(event: TouchEvent) {
         >
           {{ subtitle }}
         </p>
-        <div class="flex flex-wrap gap-12px items-center justify-center animate-rise animate-delay-150 lt-article:gap-8px">
+        <div class="px-16px flex flex-wrap gap-12px items-center justify-center animate-rise animate-delay-150 lt-tiny:px-8px lt-article:gap-8px">
           <a
             :href="sitePath(reportFiles.original)"
             target="_blank"
@@ -184,16 +184,34 @@ function onSwipe(event: TouchEvent) {
             Watch film
             <span class="text-12px tracking-normal font-500 opacity-85 tabular-nums lt-tiny:hidden">{{ projectFilm.duration }}</span>
           </a>
-          <a
-            href="#authors"
-            class="group text-14px hero-link font-550 ml-9px lt-article:(text-13px ml-3px)"
-          >
-            Authors
-            <ProjectIcon
-              name="arrow-down"
-              class="size-15px transition-transform motion-safe:group-hover:translate-y-2px"
-            />
-          </a>
+          <div class="flex gap-12px items-center lt-article:gap-8px">
+            <a
+              :href="physicalIntelligenceUrl"
+              target="_blank"
+              rel="noopener"
+              class="group primary-action media-short:min-h-42px lt-article:(text-13px! px-14px! gap-6px!) lt-tiny:px-11px!"
+            >
+              <ProjectIcon
+                class="size-17px"
+                name="code"
+              />
+              Physical Intelligence Code
+              <ProjectIcon
+                class="ml-3px external-arrow lt-article:ml-0 lt-tiny:hidden"
+                name="arrow-up-right"
+              />
+            </a>
+            <a
+              href="#authors"
+              class="group text-14px hero-link font-550 ml-9px lt-article:(text-13px ml-3px)"
+            >
+              Authors
+              <ProjectIcon
+                name="arrow-down"
+                class="size-15px transition-transform motion-safe:group-hover:translate-y-2px"
+              />
+            </a>
+          </div>
         </div>
       </div>
       <div
