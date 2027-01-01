@@ -3,6 +3,7 @@ export const subtitle = 'A Comprehensive Dataset of Sim-Ready 3D Assets'
 export const researchGroup = 'TheOpenReality Research'
 export const appDescription = `${researchGroup} presents articulated OpenUSD assets for robot learning, animation and industrial design.`
 export const libraryUrl = 'https://omniusd.theopenreality.com/'
+export const physicalIntelligenceUrl = 'https://github.com/TheOpenReality/omniusd-physical-intelligence-'
 export const pluginUrl = 'https://github.com/TheOpenReality/omniusd-plugins'
 export const pluginInstallUrl = `${libraryUrl}get-started.md`
 export const materialEditing = 'Ask an AI agent to change the color, metallic finish or roughness of individual parts. The plugin saves your edits locally in a separate OpenUSD layer.'

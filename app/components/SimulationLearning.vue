@@ -2,7 +2,7 @@
 import { InlineVideo, PolicyCharts, ProjectIcon } from '#components'
 import { useSitePath } from '~/composables/sitePath'
 import { type Film, trainingFilms } from '#shared/films'
-import { reportFiles } from '#shared/project'
+import { physicalIntelligenceUrl, reportFiles } from '#shared/project'
 import { bowlStacking, figureNote, rehearsal, trainingSummary } from '#shared/research'
 
 defineEmits<{ play: [film: Film] }>()
@@ -82,12 +82,24 @@ const [stackingIntro, stackingRate, stackingComparison] = bowlStacking.split('**
         <p class="body-copy mt-20px">
           {{ stackingIntro }}<strong>{{ stackingRate }}</strong>{{ stackingComparison }}
         </p>
-        <p class="jump text-15px mt-12px">
+        <p class="jump text-15px mt-12px flex flex-wrap gap-22px items-center">
           <a
             class="group site-link inline-flex gap-6px min-h-36px items-center"
             :href="`${report}#page=7`"
           >
             Training and evaluation details
+            <ProjectIcon
+              name="arrow-up-right"
+              class="external-arrow"
+            />
+          </a>
+          <a
+            class="group site-link inline-flex gap-6px min-h-36px items-center"
+            :href="physicalIntelligenceUrl"
+            target="_blank"
+            rel="noopener"
+          >
+            Experiment code on GitHub
             <ProjectIcon
               name="arrow-up-right"
               class="external-arrow"

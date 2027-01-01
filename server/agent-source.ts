@@ -2,7 +2,7 @@ import type { AgentContentSource, AgentListEntry } from 'nuxt-agent-discovery'
 import { filmGroups, filmTitle, projectFilm } from '#shared/films'
 import { collection, details, galleries, type ProjectImage } from '#shared/images'
 import {
-  abstract, appDescription, appName, authors, bibtexUrl, citation, institutions, libraryUrl, materialEditing, pluginInstallUrl, pluginUrl,
+  abstract, appDescription, appName, authors, bibtexUrl, citation, institutions, libraryUrl, materialEditing, physicalIntelligenceUrl, pluginInstallUrl, pluginUrl,
   projectUrl, publicationLabel, reportDescription, reportFiles, reportPdf, reportPdfSize, reportTitle, reportUrl, researchGroup, subtitle,
 } from '#shared/project'
 import { bowlStacking, figureNote, policyPlots, rehearsal, trainingSummary } from '#shared/research'
@@ -18,6 +18,7 @@ const resources = [
   `- [Asset library](${libraryUrl})`,
   `- [Plugin installation guide](${pluginInstallUrl})`,
   `- [Plugin repository](${pluginUrl})`,
+  `- [Physical Intelligence code](${physicalIntelligenceUrl})`,
   `- [Report and abstract](${reportUrl})`,
   `- [Technical report (PDF, ${reportPdfSize})](${reportPdf})`,
   `- [High-resolution report (PDF, 51 MB)](${projectUrl}${reportFiles.original})`,
