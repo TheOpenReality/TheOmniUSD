@@ -59,6 +59,30 @@ We collected **5,340 robot demonstrations** across 2,670 layouts with 68 target 
 
 ## License
 
-- The original source code, including the website template, is licensed under the MIT License. [MIT license text](LICENSE)
-- The original project assets bundled in this repository, including images, demonstration videos, and the technical report, are licensed under CC BY-NC-SA 4.0. [Asset license and attribution](public/ASSET-LICENSE.md)
-- The bundled Inter and IBM Plex fonts are distributed under the SIL Open Font License 1.1. [Inter license](public/assets/fonts/inter-license.txt) · [IBM Plex license](public/assets/fonts/plex-license.txt)
+- **Website source code.** The original website source code
+  and website template are licensed under the
+  [MIT License](LICENSE).
+
+- **Images and demonstration videos.** All rights reserved.
+  See [Copyright and Usage Terms](public/ASSET-LICENSE.md).
+
+- **Technical report.** The technical report is licensed
+  under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+
+- **TheOmniUSD dataset.** The dataset is available free of
+  charge to universities and nonprofit research institutions
+  for non-commercial research and educational purposes under
+  the [TheOmniUSD Research License](RESEARCH-LICENSE.md).
+  Commercial use requires a separate license.
+
+- **Third-party fonts.** The bundled Inter and IBM Plex fonts
+  are distributed under the SIL Open Font License 1.1. See [Inter license](public/assets/fonts/inter-license.txt) and [IBM Plex license](public/assets/fonts/plex-license.txt).
+
+## Intellectual Property
+
+TheOpenReality owns and retains all intellectual property rights in TheOmniUSD, including its original 3D assets, annotations, associated metadata, and proprietary production pipelines.
+
+No ownership rights are transferred under the above licenses.
+
+For commercial licensing and industry partnerships, please
+contact [TheOpenReality](https://theopenreality.com/).
