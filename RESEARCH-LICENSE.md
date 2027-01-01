@@ -1,17 +1,14 @@
 # TheOmniUSD Research License
 
-**Version 1.0 · Draft for review**
+[TheOmniUSD project website](https://theopenreality.github.io/TheOmniUSD/)
 
-Licensor: [FULL LEGAL NAME OF RIGHTS HOLDER] (“TheOpenReality”)  
-Registered office: [REGISTERED ADDRESS]  
-Notices and commercial licensing: [CONTACT EMAIL]  
-Project: [TheOmniUSD](https://theopenreality.github.io/TheOmniUSD/)
+**Licensor and release.** “TheOpenReality” is the project name used in this License. “Licensor” means the legal entity identified as granting this License on the official download page for the Dataset release you select. The Licensor’s legal name, contact details and the release identifier displayed before acceptance form part of this agreement. If any of these details are missing, request them through the project website before accepting.
 
-**Key terms.** Eligible universities and research institutions and their affiliated researchers may use the Dataset free of charge for non-commercial research and teaching. You may train models and publish papers. You may not redistribute the assets. Sharing trained weights requires downstream acceptance of non-commercial terms. Commercial use of trained weights requires a separate agreement. Sections 5–8 explain these limits. Sections 11–12 address termination, warranties and liability.
+**Key terms.** Eligible universities and research institutions and their affiliated researchers may use the Dataset free of charge for non-commercial research and teaching. You may train models and publish papers. You may not publicly redistribute the assets. Sharing trained weights requires downstream acceptance of non-commercial terms. Commercial use of trained weights requires a separate agreement. Sections 5–8 explain these limits. Sections 11–12 address termination, warranties and liability.
 
 ## 1. Acceptance and eligibility
 
-This agreement takes effect when you affirmatively accept it for a Dataset release identified on the download page. Keep a copy of the accepted version and release identifier. If you do not accept, do not download or use the Dataset under this agreement.
+This agreement takes effect on the date you affirmatively accept it for the identified Dataset release. Keep a copy of the accepted version and release identifier. If you do not accept, do not download or use the Dataset under this agreement.
 
 “You” means either an Eligible Institution whose authorized representative accepts this agreement or an eligible individual who accepts personally. You may bind an institution only if authorized to do so. Individual acceptance grants no rights to your institution or employer.
 
@@ -39,7 +36,7 @@ A university lab may study robot manipulation and publish the results. It may no
 
 ## 4. License grant and access
 
-For the term in Section 11, TheOpenReality grants you a worldwide, royalty-free, non-exclusive, non-transferable and non-sublicensable license under the rights it controls to do the following for Non-Commercial Research:
+For the term in Section 11, The Licensor grants you a worldwide, royalty-free, non-exclusive, non-transferable and non-sublicensable license under the rights it controls to do the following for Non-Commercial Research:
 
 1. Download, store, back up and reproduce the Dataset in secure environments.
 2. Modify assets, convert formats, create scenes and build Derivative Assets.
@@ -49,7 +46,7 @@ For the term in Section 11, TheOpenReality grants you a worldwide, royalty-free,
 
 An institutional licensee may give access to eligible members of its institution who have agreed in writing to comply with these terms. It is responsible for managing their access. Individual licensees may work together in a restricted workspace only if each has independently accepted this License for the same release. Each external collaborating institution or individual must obtain its own authorization. Do not send copies to unlicensed collaborators.
 
-You may use secure cloud storage and computing services acting solely on your behalf under terms that prohibit independent use, model training for the provider and unauthorized disclosure. Limit access to authorized users, safeguard credentials and promptly notify TheOpenReality of unauthorized access.
+You may use secure cloud storage and computing services acting solely on your behalf under terms that prohibit independent use, model training for the provider and unauthorized disclosure. Limit access to authorized users, safeguard credentials and promptly notify the Licensor of unauthorized access.
 
 ## 5. Publications and research data
 
@@ -64,17 +61,17 @@ You may share limited examples of Research Outputs needed to illustrate findings
 You may use Trained Models internally for Non-Commercial Research. You may distribute them to eligible recipients only if all of the following conditions are met:
 
 1. The model does not expose Dataset files or Derivative Assets in extractable form or function as a substitute asset library.
-2. Before access, each recipient affirmatively accepts written terms limiting use to Non-Commercial Research, requiring separate written authorization from TheOpenReality for commercial use and imposing equivalent conditions on further distribution.
-3. You identify the Dataset release, credit TheOpenReality, disclose these restrictions on the model card and retain evidence of acceptance.
+2. Before access, each recipient affirmatively accepts written terms limiting use to Non-Commercial Research, requiring separate written authorization from the Licensor for commercial use and imposing equivalent conditions on further distribution.
+3. You identify the Dataset release, credit the Licensor, disclose these restrictions on the model card and retain evidence of acceptance.
 4. You have the right to impose these conditions under all relevant third-party model and software licenses.
 
-Do not release covered weights under unrestricted terms or through an ungated download. Recipients receive no rights to the Dataset itself. These conditions are contractual obligations of the parties accepting them. They do not confer ownership of your models on TheOpenReality.
+Do not release covered weights under unrestricted terms or through an ungated download. Recipients receive no rights to the Dataset itself. These conditions are contractual obligations of the parties accepting them. They do not confer ownership of your models on the Licensor.
 
 **Evaluation only.** Testing a pre-existing model in permitted academic research does not subject it to the Trained Model restrictions if neither the Dataset nor resulting observations or feedback are used to update its learned parameters. This License does not restrict later commercialization of that unchanged model. Commercial evaluation of a product remains subject to Section 7.
 
 ## 7. Uses requiring separate authorization
 
-Without a separate written agreement with TheOpenReality, you may not:
+Without a separate written agreement with the Licensor, you may not:
 
 - Sell, sublicense, rent, redistribute or provide public access to the Dataset or Derivative Assets, including through repositories, APIs, simulators or asset libraries.
 - Use the Dataset or Derivative Assets for company R&D, commercial testing, paid services, product development or deployment.
@@ -94,21 +91,21 @@ Identify material modifications where relevant. Do not imply endorsement. Attrib
 
 ## 9. Intellectual property
 
-Subject to third-party rights, TheOpenReality owns and retains all intellectual property rights in its original contributions to TheOmniUSD, including its 3D assets, annotations, associated metadata and proprietary production pipelines. No ownership rights are transferred under this License.
+Subject to third-party rights, the Licensor owns and retains all intellectual property rights in its original contributions to TheOmniUSD, including its 3D assets, annotations, associated metadata and proprietary production pipelines. No ownership rights are transferred under this License.
 
-You and your institution retain your respective rights in original modifications, independently created software, publications, Research Outputs and Trained Models, subject to the underlying rights in the Dataset and the use and distribution obligations you accept here. TheOpenReality claims no ownership of your research by virtue of this License.
+You and your institution retain your respective rights in original modifications, independently created software, publications, Research Outputs and Trained Models, subject to the underlying rights in the Dataset and the use and distribution obligations you accept here. The Licensor claims no ownership of your research by virtue of this License.
 
 No rights are granted to internal production tools, generation pipelines, unpublished materials, trademarks or logos except for factual identification as permitted by law.
 
 ## 10. Third-party materials
 
-Consult the release manifest and file-level notices for third-party materials. Their respective terms govern those components. TheOpenReality grants only rights it is authorized to grant. Obtain any further permissions required for your use.
+Consult the release manifest and file-level notices for third-party materials. Their respective terms govern those components. The Licensor grants only rights it is authorized to grant. Obtain any further permissions required for your use.
 
 ## 11. Term and termination
 
 This License continues for the duration of the licensed rights unless terminated earlier. Your authority to access and use the Dataset ends when you cease to qualify under Section 1. An institution must revoke departing members' access. You may terminate by written notice and discontinuing use.
 
-TheOpenReality may terminate by written notice if a material breach remains uncured 30 days after notice describing it. It may terminate immediately by written notice for intentional unauthorized redistribution or commercial exploitation.
+The Licensor may terminate by written notice if a material breach remains uncured 30 days after notice describing it. It may terminate immediately by written notice for intentional unauthorized redistribution or commercial exploitation.
 
 On termination or loss of eligibility, stop using the Dataset and Derivative Assets and delete copies under your control within 30 days. Legally required archival copies and inaccessible routine backups may be retained solely for compliance or until ordinary backup rotation. Do not restore them for research.
 
@@ -116,14 +113,14 @@ Lawfully published papers and accompanying materials need not be withdrawn. Inde
 
 ## 12. Warranties, safety and liability
 
-**The Dataset is provided “as is” and “as available.”** To the extent permitted by law, TheOpenReality disclaims warranties of accuracy, fitness for a particular purpose, merchantability and non-infringement. Simulated properties and behavior may differ from real objects. Independently validate results and safety before operating physical equipment.
+**The Dataset is provided “as is” and “as available.”** To the extent permitted by law, the Licensor disclaims warranties of accuracy, fitness for a particular purpose, merchantability and non-infringement. Simulated properties and behavior may differ from real objects. Independently validate results and safety before operating physical equipment.
 
-**To the extent permitted by law, TheOpenReality excludes liability for indirect or consequential losses arising from use of the Dataset.** Nothing limits liability for fraud, intentional misconduct, gross negligence, death or personal injury, or any liability that applicable law does not allow the parties to exclude or limit.
+**To the extent permitted by law, the Licensor excludes liability for indirect or consequential losses arising from use of the Dataset.** Nothing limits liability for fraud, intentional misconduct, gross negligence, death or personal injury, or any liability that applicable law does not allow the parties to exclude or limit.
 
 ## 13. General terms
 
-This agreement is governed by the laws of [GOVERNING JURISDICTION], subject to applicable mandatory law. The parties will first seek an amicable resolution. If unresolved, the courts of [COURT LOCATION AND JURISDICTION] have exclusive jurisdiction to the extent permitted by law. Either party may seek urgent interim relief from a competent court.
+The parties will first seek to resolve disputes in good faith. This License does not designate a governing law or an exclusive forum. Applicable law and jurisdiction are determined under the legal rules that apply to the dispute. Either party may seek urgent relief from a court of competent jurisdiction.
 
-Send notices to the contact above or to the address supplied upon acceptance. A separate written agreement signed by both parties prevails for the subject matter it expressly covers. Changes to an accepted version require mutual agreement. A later website update does not amend that version.
+Send notices and commercial licensing requests to the Licensor using the contact details displayed at acceptance. The Licensor may send notices to the address you supplied at acceptance. Either party may update its contact details by written notice. A separate written agreement signed by both parties prevails for the subject matter it expressly covers. Changes to an accepted version require mutual agreement. A later website update does not amend that version.
 
 If any provision is unenforceable, the remaining provisions continue in effect to the extent permitted by law. A delay in enforcing a right does not waive it.
