@@ -49,8 +49,8 @@ function toggleInstitution(id: number) {
           <span class="number">{{ index + 1 }}</span>
           <img
             :src="sitePath(institutionMark(index + 1))"
-            width="42"
-            height="25"
+            width="54"
+            height="36"
             alt=""
           >
           <span>{{ institution }}</span>
@@ -105,12 +105,12 @@ function toggleInstitution(id: number) {
 .institution:nth-child(n+9) { grid-column: span 4; }
 .institution button {
   display: grid;
-  grid-template-columns: 16px 42px 1fr;
+  grid-template-columns: 15px 54px minmax(0, 1fr);
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
   height: 100%;
-  min-height: 39px;
+  min-height: 44px;
   padding: 4px 5px;
   text-align: left;
   border-radius: 8px;
@@ -128,9 +128,11 @@ function toggleInstitution(id: number) {
 }
 .institution img {
   width: 100%;
-  height: 25px;
+  height: 36px;
   object-fit: contain;
 }
+/* The INSAIT and Columbia files include extra transparent margins. */
+.institution:is(:nth-child(7), :nth-child(8)) img { transform: scale(1.22); }
 .institution button:hover { background: #f1f6ff; }
 .institution button[aria-pressed="true"] { background: #e2efff; color: #12469c; }
 @container (width < 934px) {
@@ -144,16 +146,17 @@ function toggleInstitution(id: number) {
   .institution-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6px; margin-top: 16px; }
   .institution:nth-child(n) { grid-column: auto; }
   .institution:last-child { grid-column: 1 / -1; justify-self: center; }
-  .institution button { font-size: 12px; min-height: 42px; padding: 4px 2px; gap: 6px; grid-template-columns: 13px 33px 1fr; }
-  .institution img { height: 22px; }
+  .institution button { font-size: 12px; min-height: 44px; padding: 4px 2px; gap: 5px; grid-template-columns: 13px 42px minmax(0, 1fr); }
+  .institution img { height: 30px; }
 }
 @container (width < 435px) {
   .people { font-size: 13px; gap: 6px 10px; }
-  .institution button { font-size: 11.5px; grid-template-columns: 13px 29px 1fr; gap: 4px; padding-inline: 0; }
-  .institution img { height: 20px; }
+  .institution button { font-size: 11.5px; grid-template-columns: 12px 36px minmax(0, 1fr); gap: 4px; padding-inline: 0; }
+  .institution img { height: 26px; }
   .number { font-size: 10px; }
 }
 @container (width < 322px) {
-  .institution button { font-size: 11px; grid-template-columns: 12px 24px 1fr; }
+  .institution button { font-size: 11px; grid-template-columns: 11px 30px minmax(0, 1fr); gap: 3px; }
+  .institution img { height: 24px; }
 }
 </style>

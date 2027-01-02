@@ -164,7 +164,9 @@ test('each affiliation pairs the report mark with the matching full name', () =>
     const rows = list.match(/<li\b[^>]*>.*?<\/li>/gs)
     assert.equal(rows.length, institutions.length)
     for (const [i, name] of institutions.entries()) {
-      const mark = name === 'EPFL' ? 'assets/affiliations/14.png' : `assets/affiliations/${String(i + 1).padStart(2, '0')}.png`
+      const identifier = name === 'EPFL' ? 14 : i + 1
+      const ext = name === 'Massachusetts Institute of Technology' ? 'svg' : 'png'
+      const mark = `assets/affiliations/${String(identifier).padStart(2, '0')}.${ext}`
       checkFile(mark)
       assert.ok(rows[i].includes(`src="${base}${mark}"`), name)
       assert.ok(rows[i].includes(`>${name}</span>`), name)
@@ -180,7 +182,7 @@ test('the top byline includes the institution marks and only the two main reposi
   const start = header.indexOf('id="authors"')
   const list = header.indexOf('aria-label="Institutions"')
   assert.ok(start > header.indexOf('<h1') && list > start && list < header.indexOf('id="piano"'))
-  const marks = html.match(/assets\/affiliations\/\d+\.png/g) ?? []
+  const marks = html.match(/assets\/affiliations\/\d+\.(?:png|svg)/g) ?? []
   assert.equal(marks.length, institutions.length)
   assert.equal(institutions[12], 'EPFL')
   assert.equal(marks[12], 'assets/affiliations/14.png')

@@ -70,6 +70,7 @@ export const institutions = [
 ]
 
 export function institutionMark(id: number) {
+  if (id === 6) return 'assets/affiliations/06.svg'
   // EPFL has affiliation 13, but icon 13 was already used.
   const icon = id === 13 ? 14 : id
   return `assets/affiliations/${String(icon).padStart(2, '0')}.png`
