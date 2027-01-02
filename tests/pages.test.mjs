@@ -164,7 +164,7 @@ test('each affiliation pairs the report mark with the matching full name', () =>
     const rows = list.match(/<li\b[^>]*>.*?<\/li>/gs)
     assert.equal(rows.length, institutions.length)
     for (const [i, name] of institutions.entries()) {
-      const mark = `assets/affiliations/${String(i + 1).padStart(2, '0')}.png`
+      const mark = name === 'EPFL' ? 'assets/affiliations/14.png' : `assets/affiliations/${String(i + 1).padStart(2, '0')}.png`
       checkFile(mark)
       assert.ok(rows[i].includes(`src="${base}${mark}"`), name)
       assert.ok(rows[i].includes(`>${name}</span>`), name)
@@ -180,7 +180,10 @@ test('the top byline includes the institution marks and only the two main reposi
   const start = header.indexOf('id="authors"')
   const list = header.indexOf('aria-label="Institutions"')
   assert.ok(start > header.indexOf('<h1') && list > start && list < header.indexOf('id="piano"'))
-  assert.equal((html.match(/assets\/affiliations\/\d+\.png/g) ?? []).length, institutions.length)
+  const marks = html.match(/assets\/affiliations\/\d+\.png/g) ?? []
+  assert.equal(marks.length, institutions.length)
+  assert.equal(institutions[12], 'EPFL')
+  assert.equal(marks[12], 'assets/affiliations/14.png')
   for (const repo of ['TheOmniUSD', 'omniusd-plugins']) {
     const url = `https://github.com/TheOpenReality/${repo}`
     assert.ok(header.includes(`href="${url}"`))

@@ -14,8 +14,8 @@ export const reportTitle = `${appName}: ${subtitle}`
 export const reportDescription = `${researchGroup} published this report on designing, simulating, and evaluating articulated OpenUSD assets for robotics, animation, and CAD.`
 export const reportUrl = `${projectUrl}report/`
 export const reportPdf = `${reportUrl}TheOmniUSD.pdf`
-const reportRevision = '20270101-1'
-export const reportPdfSize = '4.0 MB'
+const reportRevision = '20270102-1'
+export const reportPdfSize = '3.9 MB'
 export const reportFiles = {
   pdf: `report/TheOmniUSD.pdf?v=${reportRevision}`,
   original: `assets/TheOmniUSD.pdf?v=${reportRevision}`,
@@ -45,6 +45,7 @@ export const authors = [
   { name: 'Runyi Yang', affiliations: [7] },
   { name: 'Hanxiao Jiang', affiliations: [8] },
   { name: 'Chenghao Qian', affiliations: [9, 10] },
+  { name: 'Yiming Li', affiliations: [13] },
   { name: 'Lingdong Kong', affiliations: [11] },
   { name: 'Guangming Wang', affiliations: [12, 10] },
   { name: 'Olaf Wysocki', affiliations: [10] },
@@ -65,10 +66,13 @@ export const institutions = [
   'University of Cambridge',
   'National University of Singapore',
   'University of Galway',
+  'EPFL',
 ]
 
 export function institutionMark(id: number) {
-  return `assets/affiliations/${String(id).padStart(2, '0')}.png`
+  // EPFL has affiliation 13, but icon 13 was already used.
+  const icon = id === 13 ? 14 : id
+  return `assets/affiliations/${String(icon).padStart(2, '0')}.png`
 }
 
 export const abstract = [

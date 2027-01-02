@@ -98,9 +98,11 @@ function toggleInstitution(id: number) {
   border-block: 1px solid #dfe6f1;
   padding-block: 9px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(20, minmax(0, 1fr));
   column-gap: 10px;
 }
+.institution { grid-column: span 5; }
+.institution:nth-child(n+9) { grid-column: span 4; }
 .institution button {
   display: grid;
   grid-template-columns: 16px 42px 1fr;
@@ -133,11 +135,15 @@ function toggleInstitution(id: number) {
 .institution button[aria-pressed="true"] { background: #e2efff; color: #12469c; }
 @container (width < 934px) {
   .people { font-size: 15px; gap: 5px 14px; }
-  .institution-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .institution-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .institution:nth-child(n) { grid-column: span 2; }
+  .institution:nth-child(n+10) { grid-column: span 3; }
 }
 @container (width < 691px) {
   .people { font-size: 14px; gap: 6px 12px; }
   .institution-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6px; margin-top: 16px; }
+  .institution:nth-child(n) { grid-column: auto; }
+  .institution:last-child { grid-column: 1 / -1; justify-self: center; }
   .institution button { font-size: 12px; min-height: 42px; padding: 4px 2px; gap: 6px; grid-template-columns: 13px 33px 1fr; }
   .institution img { height: 22px; }
 }

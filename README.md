@@ -49,8 +49,9 @@ We collected **5,340 robot demonstrations** across 2,670 layouts with 68 target 
   author = {Yuxuan Cong and Rongmao Yan and Chong Su and Zhuoyue Peng and
     Yuhu Guo and RenJie Zhou and Zihan Hong and Junjue Liao and
     Yongyan Xu and Yuhong Mo and Caoliwen Wang and Zhiyang Dou and
-    Runyi Yang and Hanxiao Jiang and Chenghao Qian and Lingdong Kong and
-    Guangming Wang and Olaf Wysocki and Peter Yichen Chen and Fangcheng Zhong},
+    Runyi Yang and Hanxiao Jiang and Chenghao Qian and Yiming Li and
+    Lingdong Kong and Guangming Wang and Olaf Wysocki and Peter Yichen Chen and
+    Fangcheng Zhong},
   institution = {TheOpenReality Research},
   year = {2026},
   month = dec
