@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { shallowRef, useTemplateRef } from 'vue'
 import {
-  ApplicationVideos, ArticulatedAssets, LazyFilmPlayer, LazyImageViewer, MaterialEditor, NuxtLink,
-  ProjectCitation, ProjectFigure, ProjectHeader, ProjectIcon, SceneGallery, SimulationLearning,
+  ApplicationVideos, ArticulatedAssets, AssetShowcase, AssetWorkflow, LazyFilmPlayer, LazyImageViewer, MaterialEditor, NuxtLink,
+  ProjectCitation, ProjectFilm, ProjectHeader, ProjectIcon, SceneGallery, SimulationLearning,
 } from '#components'
 import { useAcademicSeo } from '~/composables/academicSeo'
 import { useScrollReveal } from '~/composables/scrollReveal'
@@ -13,12 +13,15 @@ useAcademicSeo('dataset')
 useScrollReveal(useTemplateRef('content'))
 
 const media = shallowRef<Film | ProjectImage>()
+const startAt = shallowRef<number>()
+const researchOpen = shallowRef(false)
 </script>
 
 <template>
   <div>
     <ProjectHeader
-      :dialog-open="!!media"
+      v-model:film-open="researchOpen"
+      :dialog-open="!!media || startAt !== undefined"
       @play="media = $event"
     />
     <main
@@ -49,12 +52,11 @@ const media = shallowRef<Film | ProjectImage>()
           individual parts in response to player input, and inspect assemblies for industrial design.
         </p>
       </section>
-      <ProjectFigure
+      <AssetShowcase
         data-reveal
-        class="panorama mt-36px [--image-ratio:3100/1201] lt-article:mt-26px"
-        :image="collection"
-        label="View 45 assets at full resolution"
-        @enlarge="media = $event"
+        :paused="!!media || startAt !== undefined || researchOpen"
+        @play="startAt = 0"
+        @enlarge="media = collection"
       />
       <ApplicationVideos
         data-reveal
@@ -63,6 +65,11 @@ const media = shallowRef<Film | ProjectImage>()
       <ArticulatedAssets
         data-reveal
         @enlarge="media = $event"
+      />
+      <AssetWorkflow
+        data-reveal
+        :paused="!!media || startAt !== undefined || researchOpen"
+        @play="startAt = $event"
       />
       <MaterialEditor data-reveal />
       <SimulationLearning
@@ -88,6 +95,12 @@ const media = shallowRef<Film | ProjectImage>()
         />
       </a>
     </footer>
+    <ProjectFilm
+      v-if="startAt !== undefined"
+      showcase
+      :start-at="startAt"
+      @close="startAt = undefined"
+    />
     <LazyFilmPlayer
       v-if="media && 'cues' in media"
       :initial-film="media"

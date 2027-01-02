@@ -1,0 +1,66 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.130
+A robotic hand turns the key
+on a wind-up toy.
+
+00:00:06.320 --> 00:00:10.890
+TheOmniUSD is a library of OpenUSD assets
+for physics simulation.
+
+00:00:11.050 --> 00:00:15.520
+We plan to model 100,000 variants across
+15,072 object types in 10 categories.
+
+00:00:16.000 --> 00:00:20.930
+As the wooden box opens, 30 joints
+guide the trays into position.
+
+00:00:21.700 --> 00:00:25.200
+The toolbox drawer should slide out
+129 to 131 mm.
+
+00:00:25.300 --> 00:00:29.680
+The model has 228 collision shapes,
+11 joints and 12 rigid bodies.
+
+00:00:30.000 --> 00:00:33.280
+The drawer stops short at 118 mm.
+
+00:00:33.340 --> 00:00:36.630
+We adjust the rail limit.
+A robot arm repeats the test.
+
+00:00:36.800 --> 00:00:40.990
+This time it travels 129.92 mm,
+within the specified range.
+
+00:00:41.440 --> 00:00:47.560
+Watch the same marbles roll down the track
+in MuJoCo, PhysX and Newton.
+
+00:00:48.220 --> 00:00:52.970
+An AI agent can search the library
+and edit a local copy.
+
+00:00:53.470 --> 00:00:57.260
+“Find a two-speed cordless drill
+with an adjustable chuck.”
+
+00:00:57.350 --> 00:01:01.500
+The local model has an adjustable
+three-jaw chuck.
+
+00:01:01.760 --> 00:01:05.420
+“Give the housing a matte yellow finish.”
+
+00:01:05.720 --> 00:01:08.550
+“Now fit a double-stack battery pack.”
+
+00:01:08.610 --> 00:01:11.300
+Five extra cells raise the pack height
+by 24 mm.
+
+00:01:11.440 --> 00:01:15.100
+A new USD layer stores the edits.
+All 13 joints stay intact.

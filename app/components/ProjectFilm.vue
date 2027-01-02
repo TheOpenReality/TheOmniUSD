@@ -4,20 +4,27 @@ import { computed, onMounted, shallowRef, useTemplateRef } from 'vue'
 import { MediaDialog, ProjectIcon } from '#components'
 import { useVideoPlayer } from '~/composables/media'
 import { useSitePath } from '~/composables/sitePath'
-import { projectFilm } from '#shared/films'
+import { projectFilm, showcaseFilm } from '#shared/films'
 
+const props = defineProps<{ showcase?: boolean, startAt?: number }>()
+const film = props.showcase ? showcaseFilm : projectFilm
 defineEmits<{ close: [] }>()
 
 const sitePath = useSitePath()
 const video = useTemplateRef('video')
 const { play, pause } = useVideoPlayer(video)
 const time = shallowRef(0)
-const captions = shallowRef(false)
+const captions = shallowRef(!!props.showcase)
 const failed = shallowRef(false)
-const { chapters } = projectFilm
+const { chapters } = film
 const chapter = computed(() => chapters.findLast(item => item.start <= time.value) ?? chapters[0])
 
-onMounted(play)
+onMounted(() => {
+  const track = video.value?.textTracks[0]
+  if (track && props.showcase) track.mode = 'showing'
+  if (props.startAt) seek(props.startAt)
+  else play()
+})
 
 useEventListener(() => video.value?.textTracks, 'change', () => {
   captions.value = video.value?.textTracks[0]?.mode === 'showing'
@@ -45,33 +52,34 @@ function timestamp(seconds: number) {
     kind="video"
     :count="1"
     class="project-film animate-modal"
-    aria-label="TheOmniUSD project film"
+    :aria-label="showcase ? 'TheOmniUSD asset showcase' : 'TheOmniUSD project film'"
     @close="pause(); $emit('close')"
   >
     <div class="text-white rounded-18px bg-[#11151e] shadow-2xl overflow-hidden">
       <video
         ref="video"
         class="bg-black w-full aspect-video block"
-        :poster="sitePath(projectFilm.poster)"
-        :src="sitePath(projectFilm.video)"
+        :poster="sitePath(film.poster)"
+        :src="sitePath(film.video)"
         controls
         playsinline
-        aria-label="TheOmniUSD, narrated in English with English captions"
+        :aria-label="showcase ? 'Asset showcase with English subtitles' : 'TheOmniUSD, narrated in English with English captions'"
         @keydown.left.right.stop
         @timeupdate="time = video?.currentTime ?? 0"
         @error="failed = true"
       >
         <track
           kind="subtitles"
-          srclang="zh-Hans"
-          label="简体中文"
-          :src="sitePath(projectFilm.subtitles)"
+          :srclang="showcase ? 'en' : 'zh-Hans'"
+          :label="showcase ? 'English' : '简体中文'"
+          :default="showcase"
+          :src="sitePath(film.subtitles)"
         >
       </video>
       <div class="toolbar">
         <a
           v-if="failed"
-          :href="sitePath(projectFilm.video)"
+          :href="sitePath(film.video)"
           class="underline"
           download
         >Download film</a>
@@ -118,11 +126,11 @@ function timestamp(seconds: number) {
           type="button"
           class="caption-toggle text-13px font-550 ml-auto px-12px rounded-full bg-white/10 shrink-0 h-36px pressable hover:bg-white/18"
           :aria-pressed="captions"
-          aria-label="Chinese subtitles"
-          lang="zh-Hans"
+          :aria-label="showcase ? 'English subtitles' : 'Chinese subtitles'"
+          :lang="showcase ? 'en' : 'zh-Hans'"
           @click="toggleCaptions"
         >
-          中文
+          {{ showcase ? 'EN' : '中文' }}
         </button>
         <button
           type="button"

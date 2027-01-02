@@ -10,7 +10,8 @@
   <a href="https://github.com/TheOpenReality/TheOmniUSD">TheOmniUSD</a> ·
   <a href="https://github.com/TheOpenReality/omniusd-plugins">Agent Plugin</a> ·
   <a href="https://omniusd.theopenreality.com/">Asset library</a> ·
-  <a href="https://theopenreality.github.io/TheOmniUSD/assets/film/theomniusd-v12.mp4">Watch film (2:31)</a> ·
+  <a href="https://theopenreality.github.io/TheOmniUSD/assets/film/theomniusd-v12.mp4">Research video (2:31)</a> ·
+  <a href="https://theopenreality.github.io/TheOmniUSD/#showcase">Asset showcase (1:19)</a> ·
   <a href="https://theopenreality.github.io/TheOmniUSD/#videos">Demos</a> ·
   <a href="public/report/TheOmniUSD.pdf">Technical report</a> ·
   <a href="https://theopenreality.github.io/TheOmniUSD/assets/TheOmniUSD.pdf">High-resolution PDF</a> ·
@@ -64,11 +65,9 @@ We collected **5,340 robot demonstrations** across 2,670 layouts with 68 target 
   and website template are licensed under the
   [MIT License](LICENSE).
 
-- **Images and demonstration videos.** All rights reserved.
-  See [Copyright and Usage Terms](public/ASSET-LICENSE.md).
-
-- **Technical report.** The technical report is licensed
-  under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+- **Images, demonstration videos, and technical report.** See the
+  [asset license and attribution guidelines](public/ASSET-LICENSE.md)
+  for the terms covering the original materials in this repository.
 
 - **TheOmniUSD dataset.** The dataset is available free of
   charge to universities and nonprofit research institutions

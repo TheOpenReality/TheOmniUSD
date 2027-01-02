@@ -19,7 +19,7 @@ const mobile = computed(() => mounted.value && narrow.value)
 const { pageVisible, autoplay } = useMediaPreferences()
 const { isVisible, isSupported } = useElementVisibility(fold, { controls: true })
 const playing = shallowRef(true)
-const filmOpen = shallowRef(false)
+const filmOpen = defineModel<boolean>('filmOpen', { default: false })
 const active = computed(() => mounted.value && playing.value && pageVisible.value
   && !props.dialogOpen && !filmOpen.value && (isVisible.value || !isSupported.value))
 const toggleLabel = computed(() => playing.value ? 'Pause previews' : 'Play previews')
@@ -107,6 +107,10 @@ function onSwipe(event: TouchEvent) {
         class="flex gap-[clamp(20px,2vw,36px)] items-center"
         aria-label="Resources"
       >
+        <a
+          href="#showcase"
+          class="hero-link lt-wide:hidden"
+        >Showcase</a>
         <a
           href="#bibtex"
           class="hero-link lt-wide:hidden"
@@ -211,7 +215,7 @@ function onSwipe(event: TouchEvent) {
             id="project-film"
             class="watch-film group primary-action media-short:min-h-42px lt-article:(text-13px! px-14px! gap-6px!) lt-tiny:px-11px!"
             :href="sitePath(projectFilm.video)"
-            :aria-label="`Watch TheOmniUSD project film, ${projectFilm.duration}`"
+            :aria-label="`Watch TheOmniUSD research video, ${projectFilm.duration}`"
             aria-haspopup="dialog"
             @click.exact.prevent="filmOpen = true"
           >
@@ -219,7 +223,7 @@ function onSwipe(event: TouchEvent) {
               class="size-17px transition-transform motion-safe:group-hover:scale-110"
               name="play"
             />
-            Watch film
+            Research video
             <span class="text-12px tracking-normal font-500 opacity-85 tabular-nums lt-tiny:hidden">{{ projectFilm.duration }}</span>
           </a>
         </nav>

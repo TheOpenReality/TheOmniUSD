@@ -1,5 +1,5 @@
 import type { AgentContentSource, AgentListEntry } from 'nuxt-agent-discovery'
-import { filmGroups, filmTitle, projectFilm } from '#shared/films'
+import { filmGroups, filmTitle, projectFilm, showcaseFilm } from '#shared/films'
 import { collection, details, galleries, type ProjectImage } from '#shared/images'
 import {
   abstract, appDescription, appName, authors, bibtexUrl, citation, institutions, libraryUrl, materialEditing, physicalIntelligenceUrl, pluginInstallUrl, pluginUrl,
@@ -66,6 +66,7 @@ const pages = [
       ...abstract,
       resources,
       `[Watch the project film (${projectFilm.duration})](${projectUrl}${projectFilm.video}) · [Chinese subtitles](${projectUrl}${projectFilm.subtitles})`,
+      `[Asset showcase (${showcaseFilm.duration})](${projectUrl}${showcaseFilm.video}) · [English subtitles](${projectUrl}${showcaseFilm.subtitles})`,
       images([collection]),
       '## Applications',
       ...demonstrations,

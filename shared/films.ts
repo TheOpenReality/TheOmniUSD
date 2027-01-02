@@ -17,6 +17,23 @@ export const projectFilm = {
   ],
 } as const
 
+export const showcaseFilm = {
+  video: 'assets/film/showcase.mp4',
+  poster: 'assets/film/showcase.webp',
+  subtitles: 'assets/film/showcase.en.vtt',
+  duration: '1:19',
+  chapters: [
+    { start: 0, title: 'Collection' },
+    { start: 15, title: 'Moving parts' },
+    { start: 21, title: 'Specification' },
+    { start: 30, title: 'Drawer test' },
+    { start: 42, title: 'Three engines' },
+    { start: 53, title: 'Search' },
+    { start: 61, title: 'Finish' },
+    { start: 66, title: 'Battery' },
+  ],
+} as const
+
 export interface Film {
   id: string
   title: string
