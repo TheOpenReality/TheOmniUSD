@@ -37,15 +37,15 @@ export const showcaseFilm = {
 export const featuredFilms = [
   {
     kind: 'showcase', id: 'showcase-film', title: 'Asset showcase', film: showcaseFilm,
-    still: 'assets/film/showcase-preview.webp', preview: 'assets/film/showcase-intro.mp4',
-    question: 'What makes an asset sim-ready?',
-    description: 'Check how far a drawer slides, compare three physics engines, and change a drill’s finish with a prompt.',
+    still: showcaseFilm.poster, preview: 'assets/film/showcase-intro.mp4',
+    heading: 'A closer look at the assets',
+    description: 'Watch how 30 joints guide the trays of a wooden box and how an agent changes a drill’s finish and battery.',
   },
   {
-    kind: 'research', id: 'project-film', title: 'Research video', film: projectFilm,
-    still: 'assets/videos/microwave.webp', preview: 'assets/film/research-intro.mp4',
-    question: 'What can robots learn in simulation?',
-    description: 'See how we collect demonstrations and test robot policies on grasping, bowl stacking, and microwave operation.',
+    kind: 'research', id: 'project-film', title: 'Project overview', film: projectFilm,
+    still: 'assets/film/overview.webp', preview: 'assets/film/overview-intro.mp4',
+    heading: 'The technical report in brief',
+    description: 'Follow the report from asset modeling and testing to applications in robotics, animation, and industrial design.',
   },
 ] as const
 

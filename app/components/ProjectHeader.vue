@@ -368,7 +368,7 @@ function onSwipe(event: TouchEvent) {
 .watch-film.research:hover { box-shadow: 0 5px 15px #164abc42; }
 @media (min-width: 961px) and (max-width: 1130px) {
   .project-links { gap: 8px; }
-  .project-links a { padding-inline: 13px; font-size: 13px; gap: 6px; }
+  .project-links a, .project-links .watch-film { padding-inline: 12px; font-size: 13px; gap: 6px; }
 }
 @media (max-width: 960px) {
   .project-links {

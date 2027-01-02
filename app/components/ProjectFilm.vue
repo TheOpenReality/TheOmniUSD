@@ -52,7 +52,7 @@ function timestamp(seconds: number) {
     kind="video"
     :count="1"
     class="project-film animate-modal"
-    :aria-label="showcase ? 'TheOmniUSD asset showcase' : 'TheOmniUSD project film'"
+    :aria-label="showcase ? 'TheOmniUSD asset showcase' : 'TheOmniUSD project overview'"
     @close="pause(); $emit('close')"
   >
     <div class="text-white rounded-18px bg-[#11151e] shadow-2xl overflow-hidden">
@@ -63,7 +63,7 @@ function timestamp(seconds: number) {
         :src="sitePath(film.video)"
         controls
         playsinline
-        :aria-label="showcase ? 'Asset showcase with English subtitles' : 'TheOmniUSD, narrated in English with English captions'"
+        :aria-label="showcase ? 'Asset showcase with English subtitles' : 'TheOmniUSD project overview with English narration and optional Chinese subtitles'"
         @keydown.left.right.stop
         @timeupdate="time = video?.currentTime ?? 0"
         @error="failed = true"

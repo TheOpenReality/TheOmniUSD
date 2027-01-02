@@ -66,7 +66,7 @@ const pages = [
       ...abstract,
       resources,
       `[Asset showcase (${showcaseFilm.duration})](${projectUrl}${showcaseFilm.video}) · [English subtitles](${projectUrl}${showcaseFilm.subtitles})`,
-      `[Research video (${projectFilm.duration})](${projectUrl}${projectFilm.video}) · [Chinese subtitles](${projectUrl}${projectFilm.subtitles})`,
+      `[Project overview (${projectFilm.duration})](${projectUrl}${projectFilm.video}) · [Chinese subtitles](${projectUrl}${projectFilm.subtitles})`,
       images([collection]),
       '## Applications',
       ...demonstrations,

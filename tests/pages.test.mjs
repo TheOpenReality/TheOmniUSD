@@ -318,26 +318,29 @@ test('the full project film is linked from the hero and loads only on request', 
   assert.ok(read('index.md').includes(projectUrl + projectFilm.video))
 })
 
-test('the homepage pairs the asset showcase with the research video in the same order at both entry points', () => {
+test('the homepage pairs the asset showcase with the project overview in the same order at both entry points', () => {
   const html = read('index.html')
   const hero = html.split('</header>')[0]
   const pair = html.split('id="showcase"')[1].split('</section>')[0]
   assert.deepEqual(featuredFilms.map(item => item.film), [showcaseFilm, projectFilm])
   let previous = -1
-  let previousQuestion = -1
-  for (const { id, film, still, preview, question } of featuredFilms) {
+  let previousHeading = -1
+  for (const { id, film, still, preview, heading } of featuredFilms) {
     const position = hero.indexOf(`id="${id}"`)
-    const questionPosition = pair.indexOf(question)
-    assert.ok(position > previous && questionPosition > previousQuestion)
+    const headingPosition = pair.indexOf(heading)
+    assert.ok(position > previous && headingPosition > previousHeading)
     previous = position
-    previousQuestion = questionPosition
+    previousHeading = headingPosition
     assert.ok(hero.includes(`href="${base}${film.video}"`))
     assert.ok(pair.includes(`src="${base}${still}"`))
     assert.ok(!html.includes(`src="${base}${film.video}"`))
     checkFile(still)
     checkFile(preview)
   }
-  assert.ok(pair.includes('View 45 assets') && pair.includes('href="#policy-results"'))
+  assert.ok(pair.includes('View 45 assets') && pair.includes('Read the technical report'))
+  assert.ok(pair.includes(`href="${base}${reportFiles.original}"`))
+  for (const label of ['Asset showcase', 'Project overview'])
+    assert.ok(hero.includes(label) && pair.includes(label) && read('index.md').includes(label))
   assert.ok(html.includes('id="policy-results"'))
 })
 

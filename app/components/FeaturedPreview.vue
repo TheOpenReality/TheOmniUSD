@@ -58,7 +58,7 @@ function showPreview() {
       type="button"
       class="watch"
       aria-haspopup="dialog"
-      :aria-label="'Watch ' + item.title + ', ' + item.film.duration + '. ' + item.question"
+      :aria-label="'Watch ' + item.title + ', ' + item.film.duration + '. ' + item.heading"
       @click="$emit('play')"
     >
       <img

@@ -3,6 +3,7 @@ import { computed, shallowRef } from 'vue'
 import { FeaturedPreview, ProjectIcon } from '#components'
 import { type FeatureKind, featuredFilms } from '#shared/films'
 import { collection } from '#shared/images'
+import { reportFiles } from '#shared/project'
 import { useSitePath } from '~/composables/sitePath'
 
 defineProps<{ paused: boolean }>()
@@ -45,7 +46,7 @@ function finish(kind: FeatureKind) {
         @ended="finish(item.kind)"
         @play="$emit('play', item.kind)"
       />
-      <h3>{{ item.question }}</h3>
+      <h3>{{ item.heading }}</h3>
       <p>{{ item.description }}</p>
       <button
         v-if="item.kind === 'showcase'"
@@ -69,12 +70,14 @@ function finish(kind: FeatureKind) {
       </button>
       <a
         v-else
-        href="#policy-results"
+        :href="sitePath(reportFiles.original)"
+        target="_blank"
+        rel="noopener"
         class="more"
       >
-        Explore the results
+        Read the technical report
         <ProjectIcon
-          name="arrow-down"
+          name="arrow-up-right"
           class="size-16px"
         />
       </a>

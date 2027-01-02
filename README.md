@@ -11,7 +11,7 @@
   <a href="https://github.com/TheOpenReality/omniusd-plugins">Agent Plugin</a> ·
   <a href="https://omniusd.theopenreality.com/">Asset library</a> ·
   <a href="https://theopenreality.github.io/TheOmniUSD/assets/film/showcase.mp4">Asset showcase (1:19)</a> ·
-  <a href="https://theopenreality.github.io/TheOmniUSD/assets/film/theomniusd-v12.mp4">Research video (2:31)</a> ·
+  <a href="https://theopenreality.github.io/TheOmniUSD/assets/film/theomniusd-v12.mp4">Project overview (2:31)</a> ·
   <a href="https://theopenreality.github.io/TheOmniUSD/#videos">Demos</a> ·
   <a href="public/report/TheOmniUSD.pdf">Technical report</a> ·
   <a href="https://theopenreality.github.io/TheOmniUSD/assets/TheOmniUSD.pdf">High-resolution PDF</a> ·
