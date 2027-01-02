@@ -129,8 +129,29 @@ function toggleInstitution(id: number) {
 .institution img {
   width: 100%;
   height: 30px;
+  justify-self: center;
   object-fit: contain;
 }
+/* Balance the visible artwork inside a shared column. Width caps keep
+   horizontal marks readable when the column shrinks on narrow screens. */
+.institution img[src$="/03.png"] {
+  max-width: 46px;
+  mix-blend-mode: multiply; /* Manchester's white caption strip */
+}
+.institution img[src$="/04.png"] { transform: scale(.9); } /* CMU */
+.institution img[src$="/06.svg"] { width: min(92%, 41px); } /* MIT */
+.institution img[src$="/07.png"] { transform: scale(1.27); } /* INSAIT */
+.institution img[src$="/08.png"] { transform: scale(1.36); } /* Columbia */
+.institution img[src$="/09.png"] { transform: scale(.84); } /* Leeds */
+.institution img[src$="/11.png"] { max-width: 48px; } /* NUS */
+.institution img[src$="/12.png"] {
+  /* Galway's seal is slightly off center in its white square. */
+  width: auto;
+  aspect-ratio: 1;
+  clip-path: circle(42.9% at 49.8% 50.5%);
+  transform: scale(1.12);
+}
+.institution img[src$="/14.png"] { max-width: 45px; } /* EPFL */
 .institution button:hover { background: #f1f6ff; }
 .institution button[aria-pressed="true"] { background: #e2efff; color: #12469c; }
 @container (width >= 934px) {
