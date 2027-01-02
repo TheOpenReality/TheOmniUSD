@@ -14,14 +14,14 @@ const sitePath = useSitePath()
 const video = useTemplateRef('video')
 const { play, pause } = useVideoPlayer(video)
 const time = shallowRef(0)
-const captions = shallowRef(!!props.showcase)
+const captions = shallowRef(false)
 const failed = shallowRef(false)
 const { chapters } = film
 const chapter = computed(() => chapters.findLast(item => item.start <= time.value) ?? chapters[0])
 
 onMounted(() => {
   const track = video.value?.textTracks[0]
-  if (track && props.showcase) track.mode = 'showing'
+  captions.value = track?.mode === 'showing'
   if (props.startAt) seek(props.startAt)
   else play()
 })
@@ -63,7 +63,7 @@ function timestamp(seconds: number) {
         :src="sitePath(film.video)"
         controls
         playsinline
-        :aria-label="showcase ? 'Asset showcase with English subtitles' : 'TheOmniUSD project overview with English narration and optional Chinese subtitles'"
+        :aria-label="showcase ? 'Asset showcase with English on-screen text and optional English subtitles' : 'TheOmniUSD project overview with English narration and optional Chinese subtitles'"
         @keydown.left.right.stop
         @timeupdate="time = video?.currentTime ?? 0"
         @error="failed = true"
@@ -72,7 +72,6 @@ function timestamp(seconds: number) {
           kind="subtitles"
           :srclang="showcase ? 'en' : 'zh-Hans'"
           :label="showcase ? 'English' : '简体中文'"
-          :default="showcase"
           :src="sitePath(film.subtitles)"
         >
       </video>
