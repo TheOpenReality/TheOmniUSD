@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { noop, useCycleList, useElementVisibility, useMediaQuery, useMounted } from '@vueuse/core'
 import { computed, type Directive, shallowRef, useTemplateRef, watch, watchEffect } from 'vue'
-import { PreviewPiano, ProjectAuthors, ProjectFilm, ProjectIcon } from '#components'
+import { PreviewPiano, ProjectAuthors, ProjectIcon } from '#components'
 import { useMediaPreferences } from '~/composables/media'
 import { useSitePath } from '~/composables/sitePath'
-import { type Film, films, previews, projectFilm } from '#shared/films'
+import { type FeatureKind, featuredFilms, type Film, films, previews } from '#shared/films'
 import { libraryUrl, pluginUrl, reportFiles, repositoryUrl, researchGroup, subtitle } from '#shared/project'
 
 const props = defineProps<{ dialogOpen: boolean }>()
-const emit = defineEmits<{ play: [film: Film] }>()
+const emit = defineEmits<{ play: [film: Film], feature: [kind: FeatureKind] }>()
 
 const sitePath = useSitePath()
 const fold = useTemplateRef('fold')
@@ -19,9 +19,8 @@ const mobile = computed(() => mounted.value && narrow.value)
 const { pageVisible, autoplay } = useMediaPreferences()
 const { isVisible, isSupported } = useElementVisibility(fold, { controls: true })
 const playing = shallowRef(true)
-const filmOpen = defineModel<boolean>('filmOpen', { default: false })
 const active = computed(() => mounted.value && playing.value && pageVisible.value
-  && !props.dialogOpen && !filmOpen.value && (isVisible.value || !isSupported.value))
+  && !props.dialogOpen && (isVisible.value || !isSupported.value))
 const toggleLabel = computed(() => playing.value ? 'Pause previews' : 'Play previews')
 
 const { index: focused, go, next } = useCycleList(shallowRef(previews), { initialValue: previews[1] })
@@ -110,7 +109,7 @@ function onSwipe(event: TouchEvent) {
         <a
           href="#showcase"
           class="hero-link lt-wide:hidden"
-        >Showcase</a>
+        >Videos</a>
         <a
           href="#bibtex"
           class="hero-link lt-wide:hidden"
@@ -212,19 +211,22 @@ function onSwipe(event: TouchEvent) {
             />
           </a>
           <a
-            id="project-film"
-            class="watch-film group primary-action media-short:min-h-42px lt-article:(text-13px! px-14px! gap-6px!) lt-tiny:px-11px!"
-            :href="sitePath(projectFilm.video)"
-            :aria-label="`Watch TheOmniUSD research video, ${projectFilm.duration}`"
+            v-for="item in featuredFilms"
+            :id="item.id"
+            :key="item.kind"
+            class="watch-film group primary-action"
+            :class="item.kind"
+            :href="sitePath(item.film.video)"
+            :aria-label="`Watch ${item.title}, ${item.film.duration}`"
             aria-haspopup="dialog"
-            @click.exact.prevent="filmOpen = true"
+            @click.exact.prevent="emit('feature', item.kind)"
           >
             <ProjectIcon
-              class="size-17px transition-transform motion-safe:group-hover:scale-110"
               name="play"
+              class="film-play size-16px transition-transform motion-safe:group-hover:scale-110"
             />
-            Research video
-            <span class="text-12px tracking-normal font-500 opacity-85 tabular-nums lt-tiny:hidden">{{ projectFilm.duration }}</span>
+            {{ item.title }}
+            <span class="duration">{{ item.film.duration }}</span>
           </a>
         </nav>
       </div>
@@ -317,10 +319,6 @@ function onSwipe(event: TouchEvent) {
         One piano, three applications.<span class="sr-only"> The same 88 keys respond to a robot’s touch, follow a character’s fingers, and separate from the frame to reveal their pivots.</span>
       </p>
     </div>
-    <ProjectFilm
-      v-if="filmOpen"
-      @close="filmOpen = false"
-    />
   </header>
 </template>
 
@@ -350,19 +348,61 @@ function onSwipe(event: TouchEvent) {
   transition: color .16s, border-color .16s;
 }
 .repo-link:hover { border-color: #7ba9ed; color: #145ac2; }
-@media (max-width: 830px) {
-  .project-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; max-width: 430px; margin-top: 18px; }
-  .project-links a { min-height: 44px; padding-inline: 6px !important; font-size: 13px; gap: 6px; }
+.project-links .watch-film {
+  gap: 7px;
+  padding-inline: 18px;
+  font-weight: 570;
+  white-space: nowrap;
 }
-@media (max-width: 360px) {
-  .project-links a { font-size: 12px; gap: 4px; }
+.watch-film .duration { font-size: .86em; font-weight: 480; font-variant-numeric: tabular-nums; opacity: .88; }
+.watch-film.showcase {
+  color: #144bb7;
+  background: #e3edff;
+  border: 1px solid #b5cef9;
 }
-
-.watch-film {
+.watch-film.showcase:hover { color: #0c3996; background: #d2e3ff; }
+.watch-film.research {
   background: linear-gradient(115deg, #2549c9, #1d65da);
   box-shadow: 0 2px 5px #164abc29;
 }
-.watch-film:hover {
-  box-shadow: 0 5px 15px #164abc42;
+.watch-film.research:hover { box-shadow: 0 5px 15px #164abc42; }
+@media (min-width: 961px) and (max-width: 1130px) {
+  .project-links { gap: 8px; }
+  .project-links a { padding-inline: 13px; font-size: 13px; gap: 6px; }
+}
+@media (max-width: 960px) {
+  .project-links {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 9px;
+    max-width: 550px;
+    margin-top: 18px;
+  }
+  .project-links a {
+    grid-column: span 2;
+    min-height: 44px;
+    padding-inline: 4px !important;
+    font-size: 13px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .project-links .watch-film { grid-column: span 3; gap: 6px; }
+  .project-links a .external-arrow { display: none; }
+  .project-links .paper span span { display: none; }
+}
+@media (max-width: 480px) {
+  .project-links { gap: 7px; }
+  .project-links a { font-size: 12px; gap: 4px; }
+  .project-links a :deep(svg) { width: 15px; height: 15px; }
+  .project-links .watch-film { gap: 5px; font-size: 13px; }
+}
+@media (max-width: 385px) {
+  .project-links a { font-size: 11.5px; }
+  .project-links .watch-film { gap: 4px; font-size: 12px; }
+  .project-links .repo-link :deep(svg) { display: none; }
+}
+@media (max-width: 346px) {
+  .project-links .watch-film { font-size: 11.5px; gap: 3px; }
+  .project-links a :deep(.film-play) { width: 12px; height: 12px; }
 }
 </style>

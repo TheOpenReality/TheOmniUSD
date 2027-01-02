@@ -34,6 +34,24 @@ export const showcaseFilm = {
   ],
 } as const
 
+export const featuredFilms = [
+  {
+    kind: 'showcase', id: 'showcase-film', title: 'Asset showcase', film: showcaseFilm,
+    still: 'assets/film/showcase-preview.webp', preview: 'assets/film/showcase-intro.mp4',
+    question: 'What makes an asset sim-ready?',
+    description: 'Check how far a drawer slides, compare three physics engines, and change a drill’s finish with a prompt.',
+  },
+  {
+    kind: 'research', id: 'project-film', title: 'Research video', film: projectFilm,
+    still: 'assets/videos/microwave.webp', preview: 'assets/film/research-intro.mp4',
+    question: 'What can robots learn in simulation?',
+    description: 'See how we collect demonstrations and test robot policies on grasping, bowl stacking, and microwave operation.',
+  },
+] as const
+
+export type FeaturedFilm = typeof featuredFilms[number]
+export type FeatureKind = FeaturedFilm['kind']
+
 export interface Film {
   id: string
   title: string

@@ -6,22 +6,25 @@ import {
 } from '#components'
 import { useAcademicSeo } from '~/composables/academicSeo'
 import { useScrollReveal } from '~/composables/scrollReveal'
-import type { Film } from '#shared/films'
+import type { FeatureKind, Film } from '#shared/films'
 import { collection, type ProjectImage } from '#shared/images'
 
 useAcademicSeo('dataset')
 useScrollReveal(useTemplateRef('content'))
 
 const media = shallowRef<Film | ProjectImage>()
-const startAt = shallowRef<number>()
-const researchOpen = shallowRef(false)
+const feature = shallowRef<{ kind: FeatureKind, start: number }>()
+
+function openFilm(kind: FeatureKind, start = 0) {
+  feature.value = { kind, start }
+}
 </script>
 
 <template>
   <div>
     <ProjectHeader
-      v-model:film-open="researchOpen"
-      :dialog-open="!!media || startAt !== undefined"
+      :dialog-open="!!media || !!feature"
+      @feature="openFilm"
       @play="media = $event"
     />
     <main
@@ -54,8 +57,8 @@ const researchOpen = shallowRef(false)
       </section>
       <AssetShowcase
         data-reveal
-        :paused="!!media || startAt !== undefined || researchOpen"
-        @play="startAt = 0"
+        :paused="!!media || !!feature"
+        @play="openFilm"
         @enlarge="media = collection"
       />
       <ApplicationVideos
@@ -68,8 +71,8 @@ const researchOpen = shallowRef(false)
       />
       <AssetWorkflow
         data-reveal
-        :paused="!!media || startAt !== undefined || researchOpen"
-        @play="startAt = $event"
+        :paused="!!media || !!feature"
+        @play="openFilm('showcase', $event)"
       />
       <MaterialEditor data-reveal />
       <SimulationLearning
@@ -96,10 +99,10 @@ const researchOpen = shallowRef(false)
       </a>
     </footer>
     <ProjectFilm
-      v-if="startAt !== undefined"
-      showcase
-      :start-at="startAt"
-      @close="startAt = undefined"
+      v-if="feature"
+      :showcase="feature.kind === 'showcase'"
+      :start-at="feature.start"
+      @close="feature = undefined"
     />
     <LazyFilmPlayer
       v-if="media && 'cues' in media"

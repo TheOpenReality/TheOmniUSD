@@ -4,7 +4,7 @@ import { join, sep } from 'node:path'
 import test from 'node:test'
 import { extractText, getDocumentProxy } from 'unpdf'
 import { collection, details, galleries, imageGroup } from '../shared/images.ts'
-import { films, previews, projectFilm, showcaseFilm, trainingFilms } from '../shared/films.ts'
+import { featuredFilms, films, previews, projectFilm, showcaseFilm, trainingFilms } from '../shared/films.ts'
 import { abstract, authors, citation, institutions, libraryUrl, materialEditing, projectUrl, publicationDate, reportFiles, reportPdf, reportPdfSize, reportTitle, reportUrl, researchGroup } from '../shared/project.ts'
 import { policyPlots } from '../shared/research.ts'
 
@@ -316,6 +316,29 @@ test('the full project film is linked from the hero and loads only on request', 
     checkFile(file)
   assert.ok(read(projectFilm.subtitles).startsWith('WEBVTT'))
   assert.ok(read('index.md').includes(projectUrl + projectFilm.video))
+})
+
+test('the homepage pairs the asset showcase with the research video in the same order at both entry points', () => {
+  const html = read('index.html')
+  const hero = html.split('</header>')[0]
+  const pair = html.split('id="showcase"')[1].split('</section>')[0]
+  assert.deepEqual(featuredFilms.map(item => item.film), [showcaseFilm, projectFilm])
+  let previous = -1
+  let previousQuestion = -1
+  for (const { id, film, still, preview, question } of featuredFilms) {
+    const position = hero.indexOf(`id="${id}"`)
+    const questionPosition = pair.indexOf(question)
+    assert.ok(position > previous && questionPosition > previousQuestion)
+    previous = position
+    previousQuestion = questionPosition
+    assert.ok(hero.includes(`href="${base}${film.video}"`))
+    assert.ok(pair.includes(`src="${base}${still}"`))
+    assert.ok(!html.includes(`src="${base}${film.video}"`))
+    checkFile(still)
+    checkFile(preview)
+  }
+  assert.ok(pair.includes('View 45 assets') && pair.includes('href="#policy-results"'))
+  assert.ok(html.includes('id="policy-results"'))
 })
 
 test('the asset showcase has English captions, all three examples and an on-demand film', () => {
